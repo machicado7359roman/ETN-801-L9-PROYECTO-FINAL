@@ -1,0 +1,591 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,array}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{babel}
+\definecolor{cobre}{HTML}{A95429}
+\definecolor{verde}{HTML}{176A65}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\definecolor{azul}{RGB}{25,57,80}
+\definecolor{gris}{RGB}{94,104,112}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,
+ numbers=left,numberstyle=\tiny\color{gris},numbersep=8pt,
+ keepspaces=true,showstringspaces=false,tabsize=4,frame=single}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\pendiente}[1]{\textcolor{gris}{\textit{Por completar: #1}}}
+\newcommand{\enunciado}[1]{#1\par\medskip}
+
+\begin{document}
+\begin{titlepage}
+    \centering
+    \setlength{\parskip}{0pt}
+    % Espacios fijos para reproducir la caratula del laboratorio 10.
+    {\fontsize{20.74}{20}\selectfont\bfseries UNIVERSIDAD MAYOR DE SAN\\ANDRÉS\par}
+    \vspace{0.25cm}
+    {\Large\bfseries FACULTAD DE INGENIERÍA\par}
+    \vspace{0.25cm}
+    {\Large\bfseries CARRERA DE INGENIERÍA ELECTRÓNICA\par}
+    \vspace{0.1cm}
+    % El escudo se controla por altura para evitar que quede pequeno.
+    \includegraphics[height=9.5cm]{imagenes/escudo_umsa.png}\par
+    \vspace{0.1cm}
+    {\fontsize{24.88}{20}\selectfont\bfseries INFORME DEL\\PROYECTO FINAL\par}
+    \vspace{0.3cm}
+    {\Large\bfseries LEVITACIÓN MAGNÉTICA CON CONTROL PID\par}
+    \vspace{0.3cm}
+    {\Large\bfseries ETN 801 - MICROPROCESADORES\par}
+    \vspace{0.25cm}
+    {\large\bfseries Docentes:\par}
+    {\large Ing. Marcelo Ramírez M.\par}
+    {\large Ph.D. Germán Jesus Pereira Muñoz\par}
+    \vspace{0.2cm}
+    {\Large\bfseries INTEGRANTES:\par}
+    \vspace{0.15cm}
+    {\Large MACHICADO AREQUIPA, ROMAN ABNER\par}
+    \vspace{0.1cm}
+    {\Large VARGAS PAZ, JOEL ANGEL\par}
+    \vspace{0.2cm}
+    {\large\bfseries La Paz - Bolivia\par}
+    {\large\bfseries Gestión II/2026\par}
+    {\large\bfseries 11 de diciembre de 2026\par}
+\end{titlepage}
+\renewcommand{\contentsname}{Índice}
+\tableofcontents
+\clearpage
+
+\section{Introducción}
+El proyecto aplica control digital a la suspensión vertical de un disco de neodimio. La DE10-Standard aloja el microprocesador Microsex en una FPGA Cyclone V. El programa en ensamblador adquiere una muestra del Hall, la presenta en VGA y escribe el mando de un periférico PWM. El teclado PS/2 opera el monitor y la etapa de potencia transforma el mando en corriente de bobina. El desarrollo sigue la guía de ETN 801 \cite{guia}. El banco se probó con el ADC integrado de la placa. La interfaz externa de 5 V con ADC0808 se desarrolla para la integración final.
+
+\section{Problemática}
+Con mando fijo, al subir el disco se reduce el entrehierro y aumenta la atracción, lo que puede provocar que se pegue al núcleo. Al bajar ocurre lo inverso y puede caer. El controlador debe estimar el desplazamiento y corregir el mando. El Hall también responde al campo de la bobina, a la inclinación y al desplazamiento lateral, de modo que su soporte y calibración forman parte del problema.
+
+\section{Objetivo general}
+Implementar un sistema PID discreto en ensamblador Microsex sobre Cyclone V que pueda sostener un disco magnético a una separación de referencia y registrar la respuesta ante perturbaciones.
+
+\section{Objetivos específicos}
+\begin{enumerate}
+\item Construir la maqueta con un electroimán, un sensor Hall y un soporte ajustable para fijar la geometría de medición.
+\item Verificar la adquisición, la adaptación eléctrica y la conmutación PWM de la etapa de potencia.
+\item Implementar el PID en punto fijo de 16 bits y medir el tiempo entre adquisición y actuación.
+\item Evaluar la estabilidad y presentar la lectura, la referencia y el mando en VGA, con ajuste por teclado PS/2.
+\end{enumerate}
+
+\section{Marco teórico}
+\subsection{De la bobina a la fuerza}
+La corriente \(i\) en \(N\) espiras produce una fuerza magnetomotriz \(Ni\). Para un circuito magnético lineal de flujo común \cite{mit},
+\[
+ \mathcal R_j=\frac{\ell_j}{\mu_j A_j},\qquad
+ \Phi\simeq\frac{Ni}{\sum_j\mathcal R_j},\qquad B_j\simeq\frac{\Phi}{A_j}.
+\]
+El entrehierro aporta reluctancia y limita el flujo. La fuga, la saturación y el campo permanente del disco obligan a contrastar el modelo con mediciones. Para un dipolo axial, la fuerza se aproxima por \(F_z\simeq m_z\,\partial B_z/\partial h\), donde \(m_z\) es el momento magnético. Sean \(h\) la altura hacia arriba, \(s\) el entrehierro y \(g\) la aceleración gravitatoria.
+\[
+ m\ddot h=F_z(s,i)-mg,\qquad F_z(s_{\rm eq},i_{\rm eq})=mg.
+\]
+Un disco de \(7\,\mathrm g\) precisa aproximadamente \(68{,}6\,\mathrm{mN}\) ascendentes usando \(g\approx9{,}8\,\mathrm{m/s^2}\). La atracción pasiva del núcleo se mide con la bobina apagada y el disco sujeto.
+
+\subsection{Diseño del devanado}
+Para dimensionar un devanado propio se parte del área del polo, la ventana del carrete y la corriente admisible. El procedimiento estima las espiras, verifica el espacio de bobinado y comprueba calentamiento, fuerza y aislamiento.
+\[
+ N\simeq\frac{\Phi_\ast \sum_j\mathcal R_j}{I_\ast},\quad
+ \ell_{\rm Cu}\simeq N\ell_v,\quad
+ R_{\rm bob}\simeq \rho_{\rm Cu}\frac{\ell_{\rm Cu}}{A_{\rm Cu}},\quad
+ P_{\rm Cu}\simeq I_{\rm rms}^2R_{\rm bob}.
+\]
+El banco usa una bobina con resistencia reportada de aproximadamente \(26\,\Omega\). Con \(12\,\mathrm V\), el cálculo ideal en continua da \(0{,}46\,\mathrm A\), como valor de dimensionamiento. La corriente en PWM depende también de la inductancia, la caída del diodo y el ciclo útil. La inductancia de \(1\,\mathrm{mH}\) del circuito de Proteus es un parámetro del modelo.
+
+\subsection{PWM y etapa de potencia}
+La bobina se energiza por un MOSFET de canal N por el lado bajo. Para una separación fija y corriente positiva,
+\begin{align*}
+ L\,di/dt &\simeq V_s-R_{\rm bob}i-V_{\rm DS(on)} &&\text{durante conducción},\\
+ L\,di/dt &\simeq -R_{\rm bob}i-V_F &&\text{durante rueda libre}.
+\end{align*}
+El diodo conduce al apagarse el MOSFET y ofrece un camino a la corriente inductiva. A \(1\,\mathrm{kHz}\), \(d=t_{\rm on}/T_{\rm PWM}\) da \(50\,\mu\mathrm s\) de conducción ordenada al 5\,\%. El IRFZ44N especifica su resistencia de conducción a \(V_{\rm GS}=10\,\mathrm V\) \cite{inf}.
+
+\subsection{Realimentación y PID discreto}
+En torno a un punto de trabajo, la medida Hall en cuentas puede representarse por \(y-y_0\simeq S_h(h-h_0)+S_d(d-d_0)\). El efecto de la altura se determina con PWM fijo. La interferencia de la bobina se mide con el imán inmovilizado y el PWM variable. Con el montaje ensayado el signo local de \(S_h\) fue negativo. El ADC0808 tiene un paso ideal de \(5/256\simeq19{,}53\,\mathrm{mV}\) con referencia de 5 V \cite{ti}. El ADC integrado convierte a doce bits, de los que el banco conserva los ocho superiores \cite{tera}.
+
+Se proyecta el estimador \(\hat h=h_0+(y-y_0)/S_h\) en la región calibrada y el error \(e[k]=h_{\rm ref}-\hat h[k]\). La ley discreta propuesta es \cite{astrom}
+\begin{align*}
+ I[k] &= I[k-1]+K_i T_s e[k],\\
+ D[k] &= -K_d\frac{\hat h[k]-\hat h[k-1]}{T_s},\\
+ d[k] &= \operatorname{sat}\bigl(d_0+K_p e[k]+I[k]+D[k]\bigr).
+\end{align*}
+Se inhibe la integración si el mando está saturado y el error empuja en el mismo sentido. Se prevén variables con signo de 16 bits, productos intermedios de mayor ancho y saturación antes de escribir el mando. El presupuesto de \(T_s\) incluye conversión, lectura, cálculo y actualización de PWM. Las ganancias, el período final y la respuesta del lazo quedan sujetos a ensayo.
+
+\clearpage
+\section{Desarrollo práctico}
+\subsection{Maqueta y etapa de potencia}
+La maqueta tiene el electroimán encima del disco, un Hall lateral en soporte propio y una bandeja de captura. Durante las pruebas se retiene el disco de aproximadamente \(20\,\mathrm{mm}\) de diámetro con un soporte aislante. Las dimensiones definitivas se registrarán al cerrar la calibración.
+\begin{figure}[H]\centering
+\begin{minipage}[t]{.51\linewidth}\centering\vspace{0pt}
+\includegraphics[width=\linewidth]{imagenes/final_maqueta_foto.png}\\[2mm]
+\small (a) Bobina, disco y sensor Hall en el montaje de laboratorio.
+\end{minipage}\hfill
+\begin{minipage}[t]{.45\linewidth}\centering\vspace{0pt}
+\includegraphics[width=\linewidth]{imagenes/final_hall_fijo.png}\\[2mm]
+\small (b) Disposición para la prueba de repetibilidad.
+\end{minipage}
+\caption{Maqueta física y referencia de montaje para fijar la posición del disco durante la calibración.}
+\end{figure}
+
+JP1-19 alimenta la entrada de \(4{,}7\,\mathrm{k}\Omega\) del driver Q3--Q2, con dos 2N2222A. Q3 y Q2 invierten sucesivamente el PWM. Cuando Q2 se apaga, \(1\,\mathrm{k}\Omega\) eleva su colector hacia 12 V. La compuerta del IRFZ44N se conecta mediante \(22\,\Omega\). El drenador se une al extremo inferior de la bobina y al ánodo del diodo. Su cátodo va a 12 V. La fuente del IRFZ44N, el retorno del driver y JP1-12 comparten GND. Los 12 V provienen de una fuente externa.
+\begin{figure}[H]\centering
+\includegraphics[width=.87\linewidth]{imagenes/final_potencia.pdf}
+\caption{Etapa de potencia con driver de dos NPN. La resistencia y la inductancia representan el devanado en simulación.}
+\end{figure}
+
+\subsection{Adquisición de banco por J15}
+El Hall se alimenta a 5 V. Su salida llega a J15-2 mediante un divisor de \(1\,\mathrm{k}\Omega\) en serie y \(3{,}3\,\mathrm{k}\Omega\) a tierra. Según la numeración oficial, la alimentación está en J15-1 y el GND en J15-10. La orientación física se confirma con la marca del conector y el multímetro. El programa lee \texttt{F004}, guarda el byte en RAM \texttt{0800} y escribe el mando en \texttt{F006}. F6 detiene la ejecución y baja el PWM.
+
+\subsection{ADC0808 externo para la integración final}
+\begin{figure}[H]\centering
+\includegraphics[width=.87\linewidth]{imagenes/final_adc_revision.jpg}
+\caption{Circuito de adquisición enviado para revisión. Los potenciómetros de Proteus representan entradas analógicas de prueba.}
+\end{figure}
+La integración contempla un único Hall en IN0 (26) y el segundo canal IN1 (27) como entrada de prueba con potenciómetro. A15 llega a ADD A (25) y elige el canal. ADD B (24) y ADD C (23), así como IN2--IN7, van a GND. CLOCK (10) es independiente del pulso común START/ALE (6 y 22). EOC (7) queda como punto de verificación. En el montaje, VCC (11) y VREF+ (12) van a 5 V. GND (13) y VREF$-$ (16) van a tierra, con desacoplo cercano a la alimentación.
+
+\begin{center}
+\begin{tabular}{lcccccccc}\hline
+Bit & D7 & D6 & D5 & D4 & D3 & D2 & D1 & D0\\
+Pin ADC0808 & 21 & 20 & 19 & 18 & 8 & 15 & 14 & 17\\\hline
+\end{tabular}
+\end{center}
+OUT1 es el bit más significativo y OUT8 el menos significativo. El byte cruza de 5 V a 3,3 V mediante adaptación digital. A15, RD, P, CLOCK y START/ALE cruzan en el sentido contrario. El ADC requiere \(V_{\rm IH}\ge V_{\rm CC}-1{,}5\,\mathrm V\), aproximadamente \(3{,}5\,\mathrm V\) a 5 V. Por eso hay que comprobar el nivel alto en sus controles. Si se conserva la familia LS para decodificar, una 74HCT32 para la salida OE ofrece entrada compatible TTL y salida CMOS de 5 V \cite{ti}.
+
+Con \(P\) y RD activos en alto, el decodificador de la captura da
+\[
+ S_0=P\,RD\,\overline{A15},\qquad S_1=P\,RD\,A15,\qquad
+ OE=S_0+S_1=P\,RD.
+\]
+La selección efectiva la realiza A15. Si se comparte el bus histórico, se debe añadir a OE la condición \(A13\,\overline{A14}\), que limita la respuesta a los bloques \texttt{2000} y \texttt{A000}. El banco que leyó el Hall por J15 encamina \texttt{F004} al ADC interno. Al pasar al externo se debe verificar que \texttt{F004/F005} lean el byte del bus en \texttt{2000/A000}, manteniendo \texttt{F006} para PWM. Se fija A15 antes de START/ALE y se espera la conversión antes de capturar el byte.
+
+\begin{center}
+\begin{tabular}{p{.29\linewidth}l p{.39\linewidth}}\hline
+Señal & JP1 & Destino\\\hline
+D0--D7 & 1--8 & ADC hacia FPGA por adaptación\\
+A13, A14, A15 & 9, 10, 13 & Decodificación y selección\\
+RD, P & 14, 16 & Lógica de habilitación\\
+CLOCK, START/ALE & 17, 18 & ADC por adaptación\\
+PWM, GND & 19, 12 & Driver y tierra común\\\hline
+\end{tabular}
+\end{center}
+
+\paragraph{Comprobación prevista del byte.}
+Para \(V_{\rm REF}=5\,\mathrm V\), entradas de 0 V, 2,50 V y 4,50 V deberían producir aproximadamente los códigos 0, 128 y 230, respectivamente. Son valores de referencia para el ensayo con potenciómetro. Los extremos y el código intermedio deben verificarse en los ocho pines y en la lectura de Microsex.
+
+
+\subsection{Integración física en la protoboard}
+Las fotografías de la figura~\ref{fig:fotosdos} muestran los dos montajes de partida. La placa grande reúne el ADC0808, los cuatro conversores de nivel y los integrados de selección. La placa pequeña contiene el driver con dos NPN, la resistencia de compuerta de \(22\,\Omega\), el IRFZ44N y el diodo. La figura~\ref{fig:montajeintegrado} traslada la etapa de potencia a la mitad libre de la placa de lógica. Esta distribución corresponde al diseño de integración y mantiene disponibles las conexiones del ADC para comprobarlas por separado.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{.47\linewidth}\centering\vspace{0pt}
+\includegraphics[height=.27\textheight,keepaspectratio]{imagenes/final_proto_adc_foto.png}\\[2mm]
+\small (a) Adquisición y lógica en la placa grande.
+\end{minipage}\hfill
+\begin{minipage}[t]{.47\linewidth}\centering\vspace{0pt}
+\includegraphics[height=.27\textheight,keepaspectratio]{imagenes/final_proto_driver_foto.png}\\[2mm]
+\small (b) Driver en su placa de pruebas.
+\end{minipage}
+\caption{Fotografías de los montajes aportadas por el equipo.}
+\label{fig:fotosdos}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{imagenes/final_fritzing_proto.pdf}
+\caption{Distribución propuesta en Fritzing. El área sombreada identifica la zona del driver. El retorno de potencia comparte GND con la FPGA y la lógica, mientras los positivos de 5 y 12 V usan conexiones distintas.}
+\label{fig:montajeintegrado}
+\end{figure}
+
+\paragraph{Conexión entre placas y terminales.}
+El PWM sale por JP1-19 y llega a la resistencia de \(4{,}7\,\mathrm{k}\Omega\) de Q3. JP1-12 establece la referencia de GND. El driver y la bobina toman los 12 V del borne de la fuente de potencia. La banda del diodo y uno de los extremos de la bobina van al positivo de ese borne. El extremo restante y el ánodo van al drenador. La fuente del IRFZ44N vuelve al negativo de la fuente. El regreso de corriente de la bobina debe ser corto para reducir la caída de tensión que compartiría la referencia analógica.
+
+\paragraph{Asignación de los cuatro conversores.}
+M1 lleva RD y P. M2 lleva A15, CLOCK y START/ALE. Sus terminales LV van al dominio de 3,3 V y los terminales HV al de 5 V. M3 traduce D0--D3 y M4 traduce D4--D7 hacia JP1, sin invertir el orden del byte. Esta asignación es la del archivo editable. El mazo físico se comprueba por red, usando las serigrafías LV/HV y los pines del ADC. En los 2N2222A se verifica el orden E/B/C del encapsulado comprado.
+
+\paragraph{Decodificador representado.}
+En la propuesta, dos puertas del mismo 74LS11 implementan las ramas S0 y S1. La OR se representa mediante 74HCT32 para entregar al ADC un alto compatible. A15 selecciona IN0 para el Hall o IN1 para un potenciómetro de comprobación. El Fritzing presupone un bus dedicado al ADC0808. Si se añaden otros periféricos al bus, se debe decodificar OE antes de compartir las líneas D0--D7.
+
+\subsection{Verificación de la integración}
+\begin{enumerate}
+\item Con el equipo apagado, verificar continuidad de GND y ausencia de unión entre \(+12\,\mathrm V\), \(+5\,\mathrm V\) y \(+3{,}3\,\mathrm V\). Confirmar patillaje y orientación del diodo.
+\item Con potencia apagada, energizar primero la lógica. Medir 5 V en el ADC, 3,3 V en LV y observar CLOCK y START/ALE. Comprobar que el flanco de START/ALE ocurra después de fijar A15.
+\item Mantener el imán y el Hall quietos. Verificar ambos canales con el bit de selección y comprobar el orden del byte con una entrada de referencia. Revisar que el firmware lea el puerto externo antes de evaluar la realimentación.
+\item Energizar el driver con PWM en cero. Comprobar compuerta a 0 V y aplicar después la secuencia manual ya ensayada. Anotar la lectura Hall, la fuerza en balanza y la respuesta de la parada al presionar F6.
+\end{enumerate}
+
+\subsection{Secuencia de control y manejo de la interfaz}
+El ensayo manual ejecutó el siguiente ciclo Microsex. Es el programa de banco al 10\,\%. El parámetro se cambia con el programa detenido y se aplica al volver a ensamblar y ejecutar.
+\begin{lstlisting}
+HALL    .equ 0xF004
+PWM     .equ 0xF006
+NIVEL   .equ 10
+CICLO:
+        lda a,HALL
+        sta a,MUESTRA
+        lda a,#NIVEL
+        sta a,PWM
+        bri CICLO
+\end{lstlisting}
+La secuencia de diseño para el modo automático es
+\[
+ \boxed{\text{Adquirir}}\ \longrightarrow\
+ \boxed{\text{Estimar altura}}\ \longrightarrow\
+ \boxed{\text{PID discreto}}\ \longrightarrow\
+ \boxed{\text{Aplicar PWM}} .
+\]
+Se deberá mantener un período fijo, guardar el estado del controlador entre muestras y comenzar con PWM en cero. Si se pierde una muestra o el sensor sale de su intervalo local de calibración, se requiere una salida de parada. El PS/2 permite ensamblar con F3, ejecutar con F5 y detener con F6. F11 guarda la referencia Hall de banco. El panel VGA actual presenta el dato y la referencia en cuentas. La variante de historial añade la traza de medida, referencia y mando. Su verificación mediante simulación HDL se muestra en el apéndice C.
+
+\clearpage
+\section{Evaluación práctica del sistema}
+\subsection{PWM, conmutación y parada}
+\begin{figure}[H]\centering
+\includegraphics[width=.75\linewidth]{imagenes/final_pwm_fpga.png}
+\caption{PWM de JP1-19 al 5\,\%. El osciloscopio indica 1\,kHz y aproximadamente 3,3 V de nivel alto.}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=.75\linewidth]{imagenes/final_gate.png}
+\caption{Señal en la compuerta tras reemplazar un IRFZ44N. El máximo indicado es 9,4 V.}
+\end{figure}
+La alimentación del driver se verificó en 12 V y la compuerta quedó en 0 V con F6. Con la bobina conectada se reportó que el drenador descendía de aproximadamente 13,2 V a 0 V. La medición de corriente y temperatura permanece en la caracterización.
+
+\subsection{Fuerza a separación fija}
+\begin{center}
+\begin{tabular}{lp{.57\linewidth}}\hline
+Lectura & Condición\\\hline
+146 g & Base sola\\
+153 g & Base con disco, bobina lejos\\
+148 g & Bobina cerca y apagada\\
+146 g & PWM de 10\,\% con el disco sujeto\\
+Adhesión & Al 11\,\%, el disco alcanzó el núcleo\\\hline
+\end{tabular}
+\end{center}
+La fuerza pasiva estimada es aproximadamente \(49\,\mathrm{mN}\), equivalente a 5 g. Al 10\,\%, la caída total de 7 g equivale a \(68{,}6\,\mathrm{mN}\). La diferencia implica aproximadamente \(19{,}6\,\mathrm{mN}\) adicionales en esa condición. El resultado corresponde a un disco sujeto y caracteriza el equilibrio de fuerzas de esa geometría.
+
+\subsection{Hall y validación cruzada}
+Se observaron 116 cuentas con el imán alejado y 158, 180 y 197 cuentas al moverlo por encima, en y por debajo de la altura objetivo, con PWM fijo al 10\,\%. El desplazamiento se estimó manualmente en alrededor de 1 mm o menos. El signo observado sirve para configurar la realimentación. La repetibilidad y el efecto del PWM con el imán fijo aún requieren medición.
+La Pico W se empleó en el Laboratorio 12 para comprobar lecturas del bus y actuación de los registros. La validación del montaje final necesita sus propias capturas de los dominios de 3,3 y 5 V.
+\begin{center}
+\small\begin{tabular}{p{.24\linewidth}p{.68\linewidth}}\hline
+Prueba pendiente & Criterio esperado\\\hline
+ADC externo & Confirmar selección, orden del byte, niveles y tiempo de conversión.\\
+Hall & Registrar dispersión con soporte fijo y separar la influencia de altura y PWM.\\
+Control cerrado & Mostrar respuesta a perturbaciones y gráfica simultánea de medida y referencia, con estado de actuación.\\\hline
+\end{tabular}
+\end{center}
+
+\section{Conclusiones y recomendaciones}
+El banco verificó adquisición Hall por J15, PWM desde Microsex y conmutación y parada del actuador. El PWM del 10\,\% igualó aproximadamente el peso del disco sujeto en el ensayo. La sensibilidad del Hall exige fijar la geometría para reproducir la referencia. El siguiente cierre técnico es verificar el ADC0808, calibrar la señal en condiciones repetibles y medir la respuesta del PID antes de demostrar levitación libre.
+
+\clearpage
+\section{Bibliografía}
+\begingroup
+\renewcommand{\section}[2]{}
+\begin{thebibliography}{9}
+\bibitem{guia} G. J. Pereira Muñoz, \textit{Proyecto final, instrucciones y guía}, ETN 801, UMSA, 2026.
+\bibitem{mit} MIT OpenCourseWare, \textit{Energy Method for Finding Forces}, curso 6.007, 2011.
+\bibitem{inf} Infineon Technologies, \textit{IRFZ44N}, hoja de datos. \url{https://www.infineon.com/part/IRFZ44N}
+\bibitem{ti} Texas Instruments, \textit{ADC0808-N/ADC0809-N}, SNAS535H, 2013. \url{https://www.ti.com/lit/ds/symlink/adc0808-n.pdf}
+\bibitem{tera} Terasic, \textit{DE10-Standard User Manual}, secciones de GPIO y ADC.
+\bibitem{astrom} K. J. Åström y R. M. Murray, \textit{Feedback Systems}, Princeton University Press, 2008.
+\end{thebibliography}
+\endgroup
+
+\clearpage
+\appendix
+\addtocontents{toc}{\protect\setcounter{tocdepth}{1}}
+\section{Instrumentación y trazabilidad de las pruebas}
+
+\subsection{Relación entre evidencia y afirmaciones}
+El objetivo del registro experimental es que cada resultado pueda reconstruirse desde la configuración de la maqueta y la señal observada. El cuadro resume la procedencia de los datos. La resolución de cuatro bits del gráfico VGA para la altura de cada punto es una decisión de visualización. La lectura numérica conserva ocho bits.
+
+\begin{center}
+\begin{tabular}{p{.27\linewidth}p{.37\linewidth}p{.24\linewidth}}
+\hline
+Variable & Condición & Procedencia\\\hline
+PWM de salida & JP1-19, mando de 5\,\%, 1 kHz & Osciloscopio\\
+Tensión de compuerta & IRFZ44N instalado, mando de 5\,\% & Osciloscopio\\
+Fuerza de atracción & Imán sujeto, prueba de balanza & Masa aparente\\
+Lectura Hall & Tres posiciones con mando fijo & MicroAstra en banco\\
+Pantalla de historial & Estímulo SPI aplicado por banco HDL & ModelSim\\
+Desempeño del PID & Planta local de parámetros supuestos & Modelo numérico\\\hline
+\end{tabular}
+\end{center}
+En futuras mediciones se registrará la fecha, el archivo cargado, el punto de conexión de ambas sondas, el rango del instrumento y, si se altera la geometría, una foto con escala. Esto evita comparar un mismo código Hall entre montajes cuya posición lateral, inclinación o entrehierro cambiaron. F6 se ensaya al terminar cada prueba de actuación. Si la prueba se interrumpe, se registra el último dato válido junto con la condición de parada.
+
+\clearpage
+\subsection{Fuerza, masa aparente y resolución}
+Cuando la bobina está en un soporte separado, la balanza mide la reacción sobre la base y el disco. Para una masa aparente \(m_a\) y una lectura de referencia \(m_r\) con el electroimán lejos,
+\[
+ F_z=(m_r-m_a)\,g.
+\]
+Con \(m_r=153\,\mathrm g\), la caída a 148 g representa 5 g equivalentes y una fuerza aproximada de \(49\,\mathrm{mN}\). La caída a 146 g representa 7 g equivalentes. La diferencia entre ambas condiciones equivale a \(19{,}6\,\mathrm{mN}\). Como las lecturas se anotaron en gramos enteros, una diferencia de 1 g equivale aproximadamente a \(9{,}8\,\mathrm{mN}\).
+
+En ensayos repetidos se pesará la base antes y después de la serie. Se marcará el entrehierro y se devolverá el disco a la misma posición empleando calces rígidos. El promedio de varias observaciones reduce la influencia de vibraciones y de la indicación intermitente. La escala exacta de fuerza requiere verificar cero, repetibilidad y la mínima indicación del instrumento. El punto del 11\,\% quedó asociado a adhesión y no se usa para ajustar una curva de fuerza a separación constante.
+
+\paragraph{Registro para repetir el ensayo.}
+Anotar lectura lejos, lectura al 0\,\%, lectura al aumentar el mando, lectura en el retorno a 0\,\% y cualquier cambio en el contacto del disco con el soporte. Conservar corriente y temperatura como variables de caracterización y documentar cuándo se midan.
+
+\clearpage
+\subsection{Lecturas del Hall con desplazamiento manual}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{imagenes/final_hall_medidas.pdf}
+\caption{Lecturas de banco con el disco sujeto y PWM al 10\,\%. Los desplazamientos se estimaron a mano.}
+\end{figure}
+Las diferencias respecto de la lectura central son \(-22\) cuentas al subir y \(+17\) al bajar. La dirección de cambio se conserva a ambos lados de esa posición en el ensayo. La diferencia entre 22 y 17 cuentas puede deberse al gradiente del campo, a que los desplazamientos fueron distintos o a una inclinación del disco. Para obtener una sensibilidad en cuentas por milímetro se necesitan cotas medidas. El código observado con el imán lejos fue 116. La lectura de 180 corresponde a una geometría específica y se debe volver a medir si se mueve el sensor.
+
+\clearpage
+\subsection{Calibración del sensor y efecto de la bobina}
+El Hall mide una componente del campo total. Una lectura aislada admite distintas combinaciones de altura y corriente. Para estimar la influencia de cada variable se proponen dos series.
+\begin{enumerate}
+\item Fijar el Hall, la bobina y la orientación del disco. A un PWM fijo, usar calces para comparar posiciones conocidas alrededor del objetivo. Repetir la vuelta a la posición inicial y guardar mínimo y máximo.
+\item Dejar el disco inmovilizado en el objetivo. Cambiar de 9\,\% a 10\,\% y volver a 9\,\%. Registrar la diferencia en cuentas y comprobar que al volver al primer mando también se recupera la lectura.
+\end{enumerate}
+La pendiente local puede estimarse mediante diferencias centradas:
+\[
+ S_h\simeq\frac{y(h_0+\Delta h,d_0)-y(h_0-\Delta h,d_0)}{2\Delta h}.
+\]
+Si la dispersión con todo inmóvil es comparable al salto producido por el movimiento, se debe revisar fijación mecánica, alimentación y cableado antes de filtrar. Un promedio móvil reduce variación rápida pero añade retardo. Una aproximación de primer orden puede compensar \(S_d(d-d_0)\) una vez que se mida y se confirme que el modelo local describe la situación.
+
+\clearpage
+\section{Montaje, señales y validación del ADC0808}
+\subsection{Recorrido de datos y dominios de tensión}
+\begin{center}
+\begin{tabular}{p{.23\linewidth}p{.28\linewidth}p{.38\linewidth}}\hline
+Tramo & Dominio & Magnitud o interfaz\\\hline
+Hall a IN0 & Analógico de 5 V & Salida Hall en rango del ADC\\
+ADC a M3/M4 & Digital de 5 V & Byte D0 a D7\\
+M3/M4 a JP1 & Digital de 3,3 V & Entradas del bus a FPGA\\
+JP1 a M1/M2 & Digital de 3,3 V & RD, P, A15, reloj y START/ALE\\
+M1/M2 a lógica & Digital de 5 V & Señales de temporización y selección\\
+JP1-19 a Q3 & PWM de 3,3 V & Entrada por \(4{,}7\,\mathrm{k}\Omega\)\\
+Driver a compuerta & Potencia a 12 V & Colector Q2 y \(22\,\Omega\) en serie\\\hline
+\end{tabular}
+\end{center}
+La separación de positivos mantiene las referencias de 5 y 3,3 V dentro de los límites de sus componentes durante la conmutación de 12 V. El retorno de bobina utiliza el camino corto hasta la fuente. La referencia de ADC se lleva a la tierra de señal. En la verificación se mide la tensión directamente en el receptor y se comprueba que el adaptador dispone de ambas alimentaciones y GND. El archivo Fritzing conserva las asignaciones señal a señal en el CSV de redes. Los recorridos ortogonales dejan visibles los mazos para el esquema de montaje.
+
+\clearpage
+\subsection{Selección de canal y propiedad del bus}
+La dirección A15 cumple dos funciones en el montaje propuesto: llega a ADD A y separa las dos ramas del selector. Con ADD B y ADD C en cero se obtiene la tabla siguiente.
+\begin{center}
+\begin{tabular}{ccccl}\hline
+RD & P & A15 & OE & Efecto\\\hline
+0 & 0/1 & 0/1 & 0 & Salidas del ADC en alta impedancia\\
+1 & 0 & 0/1 & 0 & Salidas del ADC en alta impedancia\\
+1 & 1 & 0 & 1 & IN0, lectura del Hall\\
+1 & 1 & 1 & 1 & IN1, referencia de ensayo\\\hline
+\end{tabular}
+\end{center}
+La salida de cada AND se combina con OR. En el bus dedicado, \(OE=RD\,P\). La condición adicional \(A13\overline{A14}\) se incorpora si otras interfaces comparten los datos. En ese caso se comprueba la alta impedancia del ADC fuera de la ventana y la dirección de los circuitos de traducción. El bus transporta un byte en paralelo y el pin 21 del ADC contiene el peso 128. Un byte con los bits invertidos puede pasar inadvertido si solo se comprueban 0 y 255. Conviene utilizar también códigos asimétricos en la puesta en marcha.
+
+\clearpage
+\subsection{Temporización de lectura externa}
+\begin{center}
+\begin{tikzpicture}[x=.9cm,y=.63cm,font=\small]
+\draw[->] (1.7,0) -- (13,0) node[right]{tiempo};
+\node[anchor=east] at (1.6,4){A15};
+\node[anchor=east] at (1.6,3){START/ALE};
+\node[anchor=east] at (1.6,2){EOC};
+\node[anchor=east] at (1.6,1){Captura};
+\draw[azul,very thick] (1.8,3.8)--(2.3,3.8)--(2.3,4.2)--(12.4,4.2);
+\draw[verde,very thick] (1.8,2.8)--(3,2.8)--(3,3.25)--(4.25,3.25)--(4.25,2.8)--(12.4,2.8);
+\draw[cobre,very thick] (1.8,2.2)--(3.5,2.2)--(3.5,1.8)--(9.1,1.8)--(9.1,2.2)--(12.4,2.2);
+\draw[azul,thick,->] (10.8,.65)--(10.8,1.38);
+\node at (6.7,.7){Conversión};
+\draw[densely dashed] (3,0)--(3,3.33);
+\draw[densely dashed] (9.1,0)--(9.1,2.26);
+\end{tikzpicture}
+\end{center}
+El dibujo indica orden relativo y los intervalos se verifican con osciloscopio. Establecer la dirección antes de ALE. Con START/ALE unidos, el flanco descendente de START inicia la conversión. EOC permite observar cuándo finaliza. Aplicar OE y capturar el byte una vez transcurrido el tiempo de acceso. Al liberar el bus se verifica que ninguna otra fuente quede conectada en conflicto.
+
+La hoja técnica presenta una conversión típica de \(100\,\mu\mathrm s\) a 640 kHz. Ese valor es una referencia bajo las condiciones de la ficha. La versión de software con espera fija debe validarse al reloj real y a los niveles del montaje. Si se utiliza EOC en producción, sincronizar la señal con el dominio de la FPGA y usar un tiempo límite para evitar que el controlador espere indefinidamente.
+
+\clearpage
+\subsection{Pruebas de enlace y detección de errores}
+\begin{center}
+\small
+\begin{tabular}{p{.24\linewidth}p{.34\linewidth}p{.35\linewidth}}\hline
+Prueba & Estímulo & Resultado esperado\\\hline
+Alimentación & Fuente de potencia apagada & VCC, VREF y niveles HV/LV presentes\\
+Canal IN1 & Potenciómetro en 0, 2,5 y 4,5 V & Códigos aproximadamente 0, 128 y 230\\
+Canal IN0 & Mover el imán sujeto & Cambio gradual de cuenta Hall\\
+Orden de bits & Palabra no simétrica & D7 en pin 21 y D0 en pin 17\\
+OE liberado & RD bajo & Salida del ADC en alta impedancia\\
+Conversión & Comparar START, EOC y captura & Captura tras fin de conversión\\\hline
+\end{tabular}
+\end{center}
+Para discriminar fallas, empezar con la bobina apagada y leer primero el potenciómetro. Códigos repetidos en ambos canales sugieren revisar A15 y ALE. Un valor fijo cercano a 255 sugiere saturación, falta de habilitación de los traductores o un bus que no está siendo conducido. Un valor correcto en los pines del ADC que cambia al llegar a VGA dirige la revisión hacia orden de bits, adaptación, cableado o selección del puerto. Una lectura que envejece con el mismo patrón indica revisar si el firmware está capturando una muestra nueva o conservando la anterior.
+
+\clearpage
+\subsection{Driver, carga inductiva y puntos de medida}
+En la etapa final la compuerta del IRFZ44N se mide respecto de su fuente. Para comprobar el recorrido de la señal se usan tres puntos.
+\begin{center}
+\begin{tabular}{p{.24\linewidth}p{.27\linewidth}p{.4\linewidth}}\hline
+Punto & Condición de medición & Resultado de banco\\\hline
+JP1-19 & Punta al PWM, referencia JP1-12 & 1 kHz, 5\,\% y nivel alto cercano a 3,3 V\\
+Compuerta & Tensión G--S en driver y MOSFET & Pulso positivo con nivel máximo de 9,4 V\\
+Drenador & Bobina conectada y medida respecto de GND & Aproximadamente 13,2 V en alto y descenso cercano a 0 V\\\hline
+\end{tabular}
+\end{center}
+El drenador sube durante el corte del MOSFET y la rueda libre del diodo. Los detalles del transitorio dependen de la velocidad del diodo, inductancia del mazo y referencia de la sonda, así que las medidas anteriores describen las condiciones anotadas. La resistencia serie de \(22\,\Omega\) limita cambios de corriente de la compuerta. El flanco de subida también depende de la elevación del colector mediante \(1\,\mathrm{k}\Omega\) y de la carga de compuerta. Para el dimensionamiento se requiere medir el nivel alto en el MOSFET real y acotar pérdidas de conmutación cuando aumente el ciclo.
+
+\clearpage
+\subsection{Matriz de conexiones para el montaje integrado}
+\begin{center}
+\begin{tabular}{p{.27\linewidth}p{.63\linewidth}}\hline
+Bloque & Conexiones para identificar en la protoboard\\\hline
+Zona de potencia & Q3 y Q2 en la placa superior, junto a la resistencia de compuerta, IRFZ44N y diodo\\
+Borne 12 V & Positivo a diodo y bobina. Retorno a fuente del MOSFET y tierra común\\
+Mazo JP1 & Pines 1 a 8 para byte, 13 para A15, 14 para RD, 16 para P, 17 y 18 para sincronismo, 19 para PWM\\
+Referencia baja & JP1-12 a tierra, JP1-29 al lado LV de los traductores\\
+Módulos azules & M1 y M2 para control, M3 y M4 para datos\\
+Hall y referencia & Salida Hall a IN0, cursor de ensayo a IN1\\\hline
+\end{tabular}
+\end{center}
+Los conductores se agrupan por función. Los tramos verdes representan datos, los violetas órdenes digitales, los naranjas la actuación, los azules retorno y los rojos alimentación. Los colores son convenciones del archivo editable. Las cruces visuales de dos trazos corresponden a su proyección sobre el dibujo. Las uniones se determinan por sus terminales y por el CSV de redes, y se verifican con continuidad en la placa física.
+
+\clearpage
+\section{Instrumentación VGA implementada en VHDL}
+\subsection{Pantalla de banco y pantalla de historial}
+\begin{figure}[H]\centering
+\includegraphics[width=.83\linewidth]{imagenes/final_vga_monitor.png}
+\caption{Monitor original en el framebuffer simulado. El código de ensayo lee el Hall y escribe el mando de 5\,\%.}
+\end{figure}
+En el monitor principal permanecen el editor, los registros y la lectura numérica. La combinación \texttt{Shift+F12} alterna con la vista de historial. F12 por sí sola conserva el cambio de distribución del teclado. La imagen se obtuvo en ModelSim y se dibujó usando la ROM de fuente de 8 por 16 píxeles y la paleta del VHDL.
+
+\clearpage
+\subsection{Gráfica del Hall, referencia y PWM}
+\begin{figure}[H]\centering
+\includegraphics[width=.84\linewidth]{imagenes/final_vga_grafico.png}
+\caption{Framebuffer simulado del historial. La perturbación de Hall fue inyectada por el banco de prueba. El mando de 5\,\% viene del programa en ejecución.}
+\end{figure}
+La lectura numérica muestra el último código completo. Cada punto marcado con asterisco indica la altura gráfica de una muestra de Hall. Un guion muestra la referencia de F11 y un signo más indica coincidencia en la misma fila. La traza inferior muestra el ciclo de trabajo aplicado. Un cruce dentro de una fila gráfica agrupa códigos próximos porque la representación usa dieciséis niveles para presentar los 256 códigos posibles.
+
+\clearpage
+\subsection{Evolución y apagado mediante F6}
+\begin{figure}[H]\centering
+\includegraphics[width=.84\linewidth]{imagenes/final_vga_detenido.png}
+\caption{Framebuffer simulado tras F6. El historial queda visible y el valor de PWM actual pasa a cero.}
+\end{figure}
+Al detener la ejecución, el PWM cae a cero y dejan de añadirse puntos al historial. Esta diferencia permite revisar el último estado visual y comprobar qué mando aplica el hardware en el instante actual. El modelo de prueba verificó ambas condiciones, observando tanto el pin lógico de PWM como el valor que se escribió en el framebuffer.
+
+\clearpage
+\subsection{Muestreo de pantalla y cuantización vertical}
+El panel toma el último código Hall disponible mientras el programa está ejecutándose. Un contador permite guardar un punto cada \(1\,000\,000\) ciclos de 50 MHz. De ello se obtiene
+\[
+ T_{\rm gráfica}=20\,\mathrm{ms},\qquad
+ W=96\,T_{\rm gráfica}=1{,}92\,\mathrm s.
+\]
+Las muestras recorren un historial de 96 entradas. Al incorporar una nueva, la más antigua sale a la izquierda y la nueva ocupa la derecha. La proyección Hall usa los cuatro bits superiores para obtener una fila. El PWM guarda su valor en porcentaje y usa una fila por cada dos puntos porcentuales. El número superior evita perder resolución al consultar el valor instantáneo.
+
+\begin{lstlisting}[language=VHDL]
+hall_history(PANEL_POINTS-1)<=samples(39 downto 36);
+pwm_history(PANEL_POINTS-1)<=actual_duty(4 downto 1);
+if panel_count<PANEL_POINTS then
+  panel_count<=panel_count+1;
+end if;
+\end{lstlisting}
+El intervalo de pantalla es independiente del tiempo de conversión y del período que se defina para el controlador. El visor registra observaciones para el operador. Un algoritmo de control periódico puede actualizarse más rápido que la visualización.
+
+\clearpage
+\subsection{Registro del PWM y atajo de teclado}
+El comando escrito por Microsex en \texttt{F006} se acota a 25\,\% en el banco. El registro de mando se copia al registro efectivo en el límite de un período de PWM. La pantalla muestra el valor efectivo mientras haya ejecución y mientras el programa refresque el mando dentro del tiempo límite. De este modo, los números en pantalla y la señal lógica comparten el estado de habilitación.
+\begin{lstlisting}[language=VHDL]
+actual_duty<=period_duty when running='1'
+  and refresh_timeout>0 else (others=>'0');
+-- En la decodificacion del teclado
+when x"07" =>
+  if shift then n:=284; else n:=283; end if;
+-- En la consola
+when 284 => panel_open<=not panel_open;
+\end{lstlisting}
+Se conserva F11 para capturar la referencia. Durante un montaje real, la referencia se debería guardar después de la calibración, con el imán inmóvil a su altura objetivo y el sistema en la condición de potencia correspondiente. En ModelSim se asignaron 180 cuentas con un estímulo digital reproducible, y el resultado esperado se comprobó en la imagen reconstruida.
+
+\clearpage
+\subsection{Verificación reproducible del panel}
+El banco HDL inicia el receptor SPI, importa el programa Microsex y comprueba la compilación. Luego verifica el período de 1 ms y el pulso de 50 microsegundos. Simula F11, habilita el panel y modifica el código Hall de entrada en diferentes intervalos. Las condiciones evaluadas incluyen la coincidencia entre el último valor y la fila gráfica y la parada con F6.
+\begin{center}
+\begin{tabular}{p{.42\linewidth}p{.5\linewidth}}\hline
+Comprobación & Resultado de ModelSim\\\hline
+Recepción del comando de canal SPI & Banco verifica los seis bits de configuración\\
+VGA, lectura más reciente & 184 cuentas al final del estímulo\\
+Referencia con F11 & 180 cuentas\\
+Trama de PWM & 5\,\%, período de 1 ms\\
+Registro al detener & PWM actual en 0\,\%, muestras anteriores conservadas\\\hline
+\end{tabular}
+\end{center}
+Los cuadros proceden del framebuffer simulado, codificado en palabras de color y carácter. Se usaron los mismos glifos y valores RGB definidos en el VHDL para construir los PNG. La comprobación no incluye monitor físico, márgenes de temporización del proyecto completo ni la estabilidad de la maqueta.
+
+\clearpage
+\section{Modelo de control y puesta en marcha}
+\subsection{Linealización local del sistema magnético}
+Cerca de un equilibrio a altura \(h_0\) y mando \(d_0\), la expansión de primer orden para la desviación de altura \(x=h-h_0\) es
+\[
+ \ddot x\simeq a x+b(d-d_0)+w(t),
+ \quad
+ a=\frac{1}{m}\left.\frac{\partial F_z}{\partial h}\right|_0,\qquad
+ b=\frac{1}{m}\left.\frac{\partial F_z}{\partial d}\right|_0.
+\]
+\(w\) representa perturbaciones expresadas como aceleración. Si \(a>0\) y el mando es fijo, la dinámica tiene un modo creciente. El término proporcional del control produce una rigidez efectiva \(bK_p-a\) y la derivativa añade amortiguamiento. La integral corrige sesgos persistentes por deriva o variación de masa. Las constantes dependen del disco y del entrehierro. Para ajustar el modelo se requiere medir el cambio de fuerza con distancia y con mando a altura fija. El punto de sostén por sí solo no separa \(a\) de \(b\).
+
+\clearpage
+\subsection{Simulación de una perturbación con PID}
+\begin{figure}[H]\centering
+\includegraphics[width=.96\linewidth]{imagenes/final_modelo_pid.pdf}
+\caption{Estudio numérico de ejemplo. Las tres curvas comparten tiempo y representan posición, esfuerzo de control y respuesta Hall estimada.}
+\end{figure}
+Se aplica una perturbación de velocidad en \(t=0{,}40\,\mathrm s\). El gráfico usa la misma convención de signo observada en banco. La lectura Hall sube cuando el disco se aleja del núcleo. Con el disco hacia abajo, el controlador aumenta el PWM y recupera el punto de trabajo en el modelo.
+
+\clearpage
+\subsection{Parámetros y límites de la simulación}
+Los valores siguientes definen un ejemplo reproducible. La compensación, las ganancias y el escalado deberán ajustarse en la maqueta.
+\begin{center}
+\begin{tabular}{p{.32\linewidth}p{.55\linewidth}}\hline
+Parámetro & Valor del estudio numérico\\\hline
+\(a,b\) & \(120\,\mathrm{s^{-2}}\), \(40\,\mathrm{mm/s^2}\) por punto de PWM\\
+\(K_p,K_i,K_d\) & \(8\), \(14\), \(0{,}85\), con altura en mm y mando en puntos porcentuales\\
+\(d_0\) y saturación & 10\,\%, intervalo de 0 a 25\,\%\\
+\(T_s\) y duración & \(5\,\mathrm{ms}\), ventana de \(2{,}5\,\mathrm s\)\\
+Perturbación & Incremento de \(-12\,\mathrm{mm/s}\) en velocidad a \(0{,}4\,\mathrm s\)\\
+Lectura Hall estimada & \(y=180-20x\), redondeada y limitada a ocho bits\\\hline
+\end{tabular}
+\end{center}
+Se integró la velocidad y luego la posición con paso fijo. El PWM queda acotado y el término integral se congela si agrava una saturación. La planta ilustrativa utiliza mando continuo dentro del intervalo permitido. El modelo alcanzó una desviación máxima de 0,229 mm. La banda de 0,05 mm se recuperó 0,75 s después de la perturbación. El PWM del modelo varió entre 9,75 y 20,20 por ciento. En hardware, el registro probado aplica pasos de un punto porcentual. Para trasladar las ganancias se debe estudiar ese escalón y el retardo entre adquisición y actuación.
+
+\clearpage
+\subsection{Escalado de punto fijo para Microsex}
+Para enviar \(d\) al registro PWM puede usarse un acumulador con signo en unidades de \(1/256\) de punto porcentual. Se representa el 10\,\% como \(2560\) y el máximo de 25\,\% como \(6400\). Ambos caben en una palabra con signo. El valor intermedio de \(K_p e\) puede superar el rango del acumulador si se dejan los productos con toda su magnitud. Por ello se conserva el ancho de producto, se desplaza y se verifica el límite antes de sumar. Se registra también el valor anterior de la medida para formar la diferencia derivativa.
+
+\begin{lstlisting}
+adquirir y verificar muestra
+calcular error con signo
+escalar P, I y D
+limitar integral y mando
+convertir mando a porcentaje entero
+escribir F006
+esperar siguiente instante de muestreo
+\end{lstlisting}
+Este algoritmo resume el diseño propuesto de control. El archivo de ensayo de banco incluido en el proyecto escribe un PWM constante y permite verificar adquisición, actuación y pantalla. La ejecución del PID completo en el microprocesador requiere ensamblar las operaciones de punto fijo, medir su tiempo y verificar las ganancias en el montaje.
+
+\clearpage
+\subsection{Criterios de aceptación de la demostración}
+\begin{enumerate}
+\item Verificar el montaje con salida cero y confirmar lectura Hall estable con el imán inmovilizado. Repetir al menos el retorno a la altura objetivo y registrar la dispersión.
+\item Medir el efecto del mando alrededor del sostén con el imán fijo. Ajustar la ubicación del sensor si el efecto de la bobina domina el cambio por altura.
+\item Comparar medida y referencia durante movimientos pequeños con el imán retenido. Confirmar que, al subir el disco, el algoritmo reduce el mando y que al bajar lo aumenta.
+\item Ensayar recorrido limitado con parada supervisada y bandeja debajo. Registrar el panel, el PWM y las condiciones de la fuente.
+\item Tras verificar el lazo, aplicar una perturbación pequeña y medir recuperación, saturación y error residual. Anotar el firmware y la geometría que se usaron.
+\end{enumerate}
+La feria puede mostrar la diferencia entre la adquisición y actuación ya verificadas, la prueba de panel en ModelSim y el estado del control físico. Las figuras del informe permiten exponer cada fase con los parámetros y resultados que le corresponden.
+
+\end{document}
+

@@ -1,0 +1,669 @@
+Info: *******************************************************************
+Info: Running Quartus Prime Analysis & Elaboration
+    Info: Version 18.1.0 Build 625 09/12/2018 SJ Lite Edition
+    Info: Copyright (C) 2018  Intel Corporation. All rights reserved.
+    Info: Your use of Intel Corporation's design tools, logic functions 
+    Info: and other software and tools, and its AMPP partner logic 
+    Info: functions, and any output files from any of the foregoing 
+    Info: (including device programming or simulation files), and any 
+    Info: associated documentation or information are expressly subject 
+    Info: to the terms and conditions of the Intel Program License 
+    Info: Subscription Agreement, the Intel Quartus Prime License Agreement,
+    Info: the Intel FPGA IP License Agreement, or other applicable license
+    Info: agreement, including, without limitation, that your use is for
+    Info: the sole purpose of programming logic devices manufactured by
+    Info: Intel and sold by Intel or its authorized distributors.  Please
+    Info: refer to the applicable agreement for further details.
+    Info: Processing started: Thu Dec 10 19:39:09 2026
+Info: Command: quartus_map microastra --analysis_and_elaboration
+Info (16303): Aggressive Power optimization mode selected -- dynamic power will be prioritized at the potential cost of reduced timing performance and increased compilation time
+Info (20032): Parallel compilation is enabled and will use up to 16 processors
+Info (12021): Found 1 design units, including 0 entities, in source file microsex_decode_pkg.vhd
+    Info (12022): Found design unit 1: microsex_decode_pkg File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/microsex_decode_pkg.vhd Line: 4
+Info (12021): Found 2 design units, including 0 entities, in source file microsex_pkg.vhd
+    Info (12022): Found design unit 1: microsex_pkg File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/microsex_pkg.vhd Line: 6
+    Info (12022): Found design unit 2: microsex_pkg-body File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/microsex_pkg.vhd Line: 30
+Info (12021): Found 2 design units, including 1 entities, in source file microsex_core.vhd
+    Info (12022): Found design unit 1: microsex_core-rtl File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/microsex_core.vhd Line: 21
+    Info (12023): Found entity 1: microsex_core File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/microsex_core.vhd Line: 9
+Info (12021): Found 2 design units, including 0 entities, in source file text_pkg.vhd
+    Info (12022): Found design unit 1: text_pkg File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/text_pkg.vhd Line: 4
+    Info (12022): Found design unit 2: text_pkg-body File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/text_pkg.vhd Line: 21
+Info (12021): Found 2 design units, including 0 entities, in source file assembler_table_pkg.vhd
+    Info (12022): Found design unit 1: assembler_table_pkg File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/assembler_table_pkg.vhd Line: 3
+    Info (12022): Found design unit 2: assembler_table_pkg-body File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/assembler_table_pkg.vhd Line: 7
+Info (12021): Found 2 design units, including 1 entities, in source file expression_eval.vhd
+    Info (12022): Found design unit 1: expression_eval-rtl File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/expression_eval.vhd Line: 12
+    Info (12023): Found entity 1: expression_eval File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/expression_eval.vhd Line: 6
+Info (12021): Found 2 design units, including 1 entities, in source file line_parser.vhd
+    Info (12022): Found design unit 1: line_parser-rtl File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/line_parser.vhd Line: 7
+    Info (12023): Found entity 1: line_parser File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/line_parser.vhd Line: 4
+Info (12021): Found 2 design units, including 1 entities, in source file source_assembler.vhd
+    Info (12022): Found design unit 1: source_assembler-rtl File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/source_assembler.vhd Line: 17
+    Info (12023): Found entity 1: source_assembler File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/source_assembler.vhd Line: 7
+Info (12021): Found 2 design units, including 1 entities, in source file source_editor.vhd
+    Info (12022): Found design unit 1: source_editor-rtl File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/source_editor.vhd Line: 14
+    Info (12023): Found entity 1: source_editor File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/source_editor.vhd Line: 5
+Info (12021): Found 2 design units, including 1 entities, in source file key_fifo.vhd
+    Info (12022): Found design unit 1: key_fifo-rtl File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/key_fifo.vhd Line: 8
+    Info (12023): Found entity 1: key_fifo File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/key_fifo.vhd Line: 4
+Info (12021): Found 2 design units, including 1 entities, in source file keyboard_ascii.vhd
+    Info (12022): Found design unit 1: keyboard_ascii-rtl File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/keyboard_ascii.vhd Line: 10
+    Info (12023): Found entity 1: keyboard_ascii File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/keyboard_ascii.vhd Line: 5
+Info (12021): Found 2 design units, including 0 entities, in source file ui_assets_pkg.vhd
+    Info (12022): Found design unit 1: ui_assets_pkg File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/ui_assets_pkg.vhd Line: 2
+    Info (12022): Found design unit 2: ui_assets_pkg-body File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/ui_assets_pkg.vhd Line: 184
+Info (12021): Found 2 design units, including 1 entities, in source file ps2_receiver.vhd
+    Info (12022): Found design unit 1: ps2_receiver-rtl File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/ps2_receiver.vhd Line: 12
+    Info (12023): Found entity 1: ps2_receiver File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/ps2_receiver.vhd Line: 6
+Info (12021): Found 2 design units, including 1 entities, in source file ps2_events.vhd
+    Info (12022): Found design unit 1: ps2_events-rtl File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/ps2_events.vhd Line: 10
+    Info (12023): Found entity 1: ps2_events File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/ps2_events.vhd Line: 4
+Info (12021): Found 2 design units, including 1 entities, in source file vga_timing.vhd
+    Info (12022): Found design unit 1: vga_timing-rtl File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/vga_timing.vhd Line: 10
+    Info (12023): Found entity 1: vga_timing File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/vga_timing.vhd Line: 5
+Info (12021): Found 2 design units, including 1 entities, in source file text_video.vhd
+    Info (12022): Found design unit 1: text_video-rtl File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/text_video.vhd Line: 11
+    Info (12023): Found entity 1: text_video File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/text_video.vhd Line: 6
+Info (12021): Found 2 design units, including 1 entities, in source file video_pll.vhd
+    Info (12022): Found design unit 1: video_pll-rtl File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/video_pll.vhd Line: 4
+    Info (12023): Found entity 1: video_pll File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/video_pll.vhd Line: 3
+Info (12021): Found 2 design units, including 1 entities, in source file peripheral_bus.vhd
+    Info (12022): Found design unit 1: peripheral_bus-rtl File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/peripheral_bus.vhd Line: 18
+    Info (12023): Found entity 1: peripheral_bus File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/peripheral_bus.vhd Line: 7
+Info (12021): Found 2 design units, including 1 entities, in source file microastra_console.vhd
+    Info (12022): Found design unit 1: microastra_console-rtl File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/microastra_console.vhd Line: 18
+    Info (12023): Found entity 1: microastra_console File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/microastra_console.vhd Line: 7
+Info (12021): Found 2 design units, including 1 entities, in source file jtag_import.vhd
+    Info (12022): Found design unit 1: jtag_import-rtl File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/jtag_import.vhd Line: 14
+    Info (12023): Found entity 1: jtag_import File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/jtag_import.vhd Line: 9
+Info (12021): Found 2 design units, including 1 entities, in source file microastra_top.vhd
+    Info (12022): Found design unit 1: microastra_top-rtl File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/microastra_top.vhd Line: 9
+    Info (12023): Found entity 1: microastra_top File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/microastra_top.vhd Line: 4
+Info (12021): Found 2 design units, including 2 entities, in source file lcd/lcd_hps.sv
+    Info (12023): Found entity 1: lcd_hps File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/lcd/lcd_hps.sv Line: 3
+    Info (12023): Found entity 2: lcd_io_border File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/lcd/lcd_hps.sv Line: 78
+Info (12021): Found 2 design units, including 1 entities, in source file hall_ltc2308.vhd
+    Info (12022): Found design unit 1: hall_ltc2308-rtl File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/hall_ltc2308.vhd Line: 11
+    Info (12023): Found entity 1: hall_ltc2308 File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/hall_ltc2308.vhd Line: 6
+Info (12127): Elaborating entity "microastra_top" for the top level hierarchy
+Info (12128): Elaborating entity "hall_ltc2308" for hierarchy "hall_ltc2308:hall" File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/microastra_top.vhd Line: 29
+Info (12128): Elaborating entity "video_pll" for hierarchy "video_pll:pll" File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/microastra_top.vhd Line: 33
+Info (12128): Elaborating entity "altpll" for hierarchy "video_pll:pll|altpll:pll" File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/video_pll.vhd Line: 13
+Info (12130): Elaborated megafunction instantiation "video_pll:pll|altpll:pll" File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/video_pll.vhd Line: 13
+Info (12133): Instantiated megafunction "video_pll:pll|altpll:pll" with the following parameter: File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/video_pll.vhd Line: 13
+    Info (12134): Parameter "bandwidth" = "0"
+    Info (12134): Parameter "bandwidth_type" = "AUTO"
+    Info (12134): Parameter "c0_high" = "0"
+    Info (12134): Parameter "c0_initial" = "0"
+    Info (12134): Parameter "c0_low" = "0"
+    Info (12134): Parameter "c0_mode" = "BYPASS"
+    Info (12134): Parameter "c0_ph" = "0"
+    Info (12134): Parameter "c0_test_source" = "5"
+    Info (12134): Parameter "c1_high" = "0"
+    Info (12134): Parameter "c1_initial" = "0"
+    Info (12134): Parameter "c1_low" = "0"
+    Info (12134): Parameter "c1_mode" = "BYPASS"
+    Info (12134): Parameter "c1_ph" = "0"
+    Info (12134): Parameter "c1_test_source" = "5"
+    Info (12134): Parameter "c1_use_casc_in" = "OFF"
+    Info (12134): Parameter "c2_high" = "0"
+    Info (12134): Parameter "c2_initial" = "0"
+    Info (12134): Parameter "c2_low" = "0"
+    Info (12134): Parameter "c2_mode" = "BYPASS"
+    Info (12134): Parameter "c2_ph" = "0"
+    Info (12134): Parameter "c2_test_source" = "5"
+    Info (12134): Parameter "c2_use_casc_in" = "OFF"
+    Info (12134): Parameter "c3_high" = "0"
+    Info (12134): Parameter "c3_initial" = "0"
+    Info (12134): Parameter "c3_low" = "0"
+    Info (12134): Parameter "c3_mode" = "BYPASS"
+    Info (12134): Parameter "c3_ph" = "0"
+    Info (12134): Parameter "c3_test_source" = "5"
+    Info (12134): Parameter "c3_use_casc_in" = "OFF"
+    Info (12134): Parameter "c4_high" = "0"
+    Info (12134): Parameter "c4_initial" = "0"
+    Info (12134): Parameter "c4_low" = "0"
+    Info (12134): Parameter "c4_mode" = "BYPASS"
+    Info (12134): Parameter "c4_ph" = "0"
+    Info (12134): Parameter "c4_test_source" = "5"
+    Info (12134): Parameter "c4_use_casc_in" = "OFF"
+    Info (12134): Parameter "c5_high" = "0"
+    Info (12134): Parameter "c5_initial" = "0"
+    Info (12134): Parameter "c5_low" = "0"
+    Info (12134): Parameter "c5_mode" = "BYPASS"
+    Info (12134): Parameter "c5_ph" = "0"
+    Info (12134): Parameter "c5_test_source" = "5"
+    Info (12134): Parameter "c5_use_casc_in" = "OFF"
+    Info (12134): Parameter "c6_high" = "0"
+    Info (12134): Parameter "c6_initial" = "0"
+    Info (12134): Parameter "c6_low" = "0"
+    Info (12134): Parameter "c6_mode" = "BYPASS"
+    Info (12134): Parameter "c6_ph" = "0"
+    Info (12134): Parameter "c6_test_source" = "5"
+    Info (12134): Parameter "c6_use_casc_in" = "OFF"
+    Info (12134): Parameter "c7_high" = "0"
+    Info (12134): Parameter "c7_initial" = "0"
+    Info (12134): Parameter "c7_low" = "0"
+    Info (12134): Parameter "c7_mode" = "BYPASS"
+    Info (12134): Parameter "c7_ph" = "0"
+    Info (12134): Parameter "c7_test_source" = "5"
+    Info (12134): Parameter "c7_use_casc_in" = "OFF"
+    Info (12134): Parameter "c8_high" = "0"
+    Info (12134): Parameter "c8_initial" = "0"
+    Info (12134): Parameter "c8_low" = "0"
+    Info (12134): Parameter "c8_mode" = "BYPASS"
+    Info (12134): Parameter "c8_ph" = "0"
+    Info (12134): Parameter "c8_test_source" = "5"
+    Info (12134): Parameter "c8_use_casc_in" = "OFF"
+    Info (12134): Parameter "c9_high" = "0"
+    Info (12134): Parameter "c9_initial" = "0"
+    Info (12134): Parameter "c9_low" = "0"
+    Info (12134): Parameter "c9_mode" = "BYPASS"
+    Info (12134): Parameter "c9_ph" = "0"
+    Info (12134): Parameter "c9_test_source" = "5"
+    Info (12134): Parameter "c9_use_casc_in" = "OFF"
+    Info (12134): Parameter "charge_pump_current" = "2"
+    Info (12134): Parameter "charge_pump_current_bits" = "9999"
+    Info (12134): Parameter "clk0_counter" = "C0"
+    Info (12134): Parameter "clk0_divide_by" = "10"
+    Info (12134): Parameter "clk0_duty_cycle" = "50"
+    Info (12134): Parameter "clk0_multiply_by" = "13"
+    Info (12134): Parameter "clk0_output_frequency" = "0"
+    Info (12134): Parameter "clk0_phase_shift" = "0"
+    Info (12134): Parameter "clk0_time_delay" = "0"
+    Info (12134): Parameter "clk0_use_even_counter_mode" = "OFF"
+    Info (12134): Parameter "clk0_use_even_counter_value" = "OFF"
+    Info (12134): Parameter "clk1_counter" = "UNUSED"
+    Info (12134): Parameter "clk1_divide_by" = "1"
+    Info (12134): Parameter "clk1_duty_cycle" = "50"
+    Info (12134): Parameter "clk1_multiply_by" = "1"
+    Info (12134): Parameter "clk1_output_frequency" = "0"
+    Info (12134): Parameter "clk1_phase_shift" = "0"
+    Info (12134): Parameter "clk1_time_delay" = "0"
+    Info (12134): Parameter "clk1_use_even_counter_mode" = "OFF"
+    Info (12134): Parameter "clk1_use_even_counter_value" = "OFF"
+    Info (12134): Parameter "clk2_counter" = "UNUSED"
+    Info (12134): Parameter "clk2_divide_by" = "1"
+    Info (12134): Parameter "clk2_duty_cycle" = "50"
+    Info (12134): Parameter "clk2_multiply_by" = "1"
+    Info (12134): Parameter "clk2_output_frequency" = "0"
+    Info (12134): Parameter "clk2_phase_shift" = "0"
+    Info (12134): Parameter "clk2_time_delay" = "0"
+    Info (12134): Parameter "clk2_use_even_counter_mode" = "OFF"
+    Info (12134): Parameter "clk2_use_even_counter_value" = "OFF"
+    Info (12134): Parameter "clk3_counter" = "UNUSED"
+    Info (12134): Parameter "clk3_divide_by" = "1"
+    Info (12134): Parameter "clk3_duty_cycle" = "50"
+    Info (12134): Parameter "clk3_multiply_by" = "1"
+    Info (12134): Parameter "clk3_phase_shift" = "0"
+    Info (12134): Parameter "clk3_time_delay" = "0"
+    Info (12134): Parameter "clk3_use_even_counter_mode" = "OFF"
+    Info (12134): Parameter "clk3_use_even_counter_value" = "OFF"
+    Info (12134): Parameter "clk4_counter" = "UNUSED"
+    Info (12134): Parameter "clk4_divide_by" = "1"
+    Info (12134): Parameter "clk4_duty_cycle" = "50"
+    Info (12134): Parameter "clk4_multiply_by" = "1"
+    Info (12134): Parameter "clk4_phase_shift" = "0"
+    Info (12134): Parameter "clk4_time_delay" = "0"
+    Info (12134): Parameter "clk4_use_even_counter_mode" = "OFF"
+    Info (12134): Parameter "clk4_use_even_counter_value" = "OFF"
+    Info (12134): Parameter "clk5_counter" = "UNUSED"
+    Info (12134): Parameter "clk5_divide_by" = "1"
+    Info (12134): Parameter "clk5_duty_cycle" = "50"
+    Info (12134): Parameter "clk5_multiply_by" = "1"
+    Info (12134): Parameter "clk5_phase_shift" = "0"
+    Info (12134): Parameter "clk5_time_delay" = "0"
+    Info (12134): Parameter "clk5_use_even_counter_mode" = "OFF"
+    Info (12134): Parameter "clk5_use_even_counter_value" = "OFF"
+    Info (12134): Parameter "clk6_counter" = "UNUSED"
+    Info (12134): Parameter "clk6_divide_by" = "0"
+    Info (12134): Parameter "clk6_duty_cycle" = "50"
+    Info (12134): Parameter "clk6_multiply_by" = "0"
+    Info (12134): Parameter "clk6_phase_shift" = "0"
+    Info (12134): Parameter "clk6_use_even_counter_mode" = "OFF"
+    Info (12134): Parameter "clk6_use_even_counter_value" = "OFF"
+    Info (12134): Parameter "clk7_counter" = "UNUSED"
+    Info (12134): Parameter "clk7_divide_by" = "0"
+    Info (12134): Parameter "clk7_duty_cycle" = "50"
+    Info (12134): Parameter "clk7_multiply_by" = "0"
+    Info (12134): Parameter "clk7_phase_shift" = "0"
+    Info (12134): Parameter "clk7_use_even_counter_mode" = "OFF"
+    Info (12134): Parameter "clk7_use_even_counter_value" = "OFF"
+    Info (12134): Parameter "clk8_counter" = "UNUSED"
+    Info (12134): Parameter "clk8_divide_by" = "0"
+    Info (12134): Parameter "clk8_duty_cycle" = "50"
+    Info (12134): Parameter "clk8_multiply_by" = "0"
+    Info (12134): Parameter "clk8_phase_shift" = "0"
+    Info (12134): Parameter "clk8_use_even_counter_mode" = "OFF"
+    Info (12134): Parameter "clk8_use_even_counter_value" = "OFF"
+    Info (12134): Parameter "clk9_counter" = "UNUSED"
+    Info (12134): Parameter "clk9_divide_by" = "0"
+    Info (12134): Parameter "clk9_duty_cycle" = "50"
+    Info (12134): Parameter "clk9_multiply_by" = "0"
+    Info (12134): Parameter "clk9_phase_shift" = "0"
+    Info (12134): Parameter "clk9_use_even_counter_mode" = "OFF"
+    Info (12134): Parameter "clk9_use_even_counter_value" = "OFF"
+    Info (12134): Parameter "compensate_clock" = "CLK0"
+    Info (12134): Parameter "down_spread" = "0"
+    Info (12134): Parameter "dpa_divide_by" = "1"
+    Info (12134): Parameter "dpa_divider" = "0"
+    Info (12134): Parameter "dpa_multiply_by" = "0"
+    Info (12134): Parameter "e0_high" = "1"
+    Info (12134): Parameter "e0_initial" = "1"
+    Info (12134): Parameter "e0_low" = "1"
+    Info (12134): Parameter "e0_mode" = "BYPASS"
+    Info (12134): Parameter "e0_ph" = "0"
+    Info (12134): Parameter "e0_time_delay" = "0"
+    Info (12134): Parameter "e1_high" = "1"
+    Info (12134): Parameter "e1_initial" = "1"
+    Info (12134): Parameter "e1_low" = "1"
+    Info (12134): Parameter "e1_mode" = "BYPASS"
+    Info (12134): Parameter "e1_ph" = "0"
+    Info (12134): Parameter "e1_time_delay" = "0"
+    Info (12134): Parameter "e2_high" = "1"
+    Info (12134): Parameter "e2_initial" = "1"
+    Info (12134): Parameter "e2_low" = "1"
+    Info (12134): Parameter "e2_mode" = "BYPASS"
+    Info (12134): Parameter "e2_ph" = "0"
+    Info (12134): Parameter "e2_time_delay" = "0"
+    Info (12134): Parameter "e3_high" = "1"
+    Info (12134): Parameter "e3_initial" = "1"
+    Info (12134): Parameter "e3_low" = "1"
+    Info (12134): Parameter "e3_mode" = "BYPASS"
+    Info (12134): Parameter "e3_ph" = "0"
+    Info (12134): Parameter "e3_time_delay" = "0"
+    Info (12134): Parameter "enable0_counter" = "L0"
+    Info (12134): Parameter "enable1_counter" = "L0"
+    Info (12134): Parameter "enable_switch_over_counter" = "OFF"
+    Info (12134): Parameter "extclk0_counter" = "E0"
+    Info (12134): Parameter "extclk0_divide_by" = "1"
+    Info (12134): Parameter "extclk0_duty_cycle" = "50"
+    Info (12134): Parameter "extclk0_multiply_by" = "1"
+    Info (12134): Parameter "extclk0_phase_shift" = "0"
+    Info (12134): Parameter "extclk0_time_delay" = "0"
+    Info (12134): Parameter "extclk1_counter" = "E1"
+    Info (12134): Parameter "extclk1_divide_by" = "1"
+    Info (12134): Parameter "extclk1_duty_cycle" = "50"
+    Info (12134): Parameter "extclk1_multiply_by" = "1"
+    Info (12134): Parameter "extclk1_phase_shift" = "0"
+    Info (12134): Parameter "extclk1_time_delay" = "0"
+    Info (12134): Parameter "extclk2_counter" = "E2"
+    Info (12134): Parameter "extclk2_divide_by" = "1"
+    Info (12134): Parameter "extclk2_duty_cycle" = "50"
+    Info (12134): Parameter "extclk2_multiply_by" = "1"
+    Info (12134): Parameter "extclk2_phase_shift" = "0"
+    Info (12134): Parameter "extclk2_time_delay" = "0"
+    Info (12134): Parameter "extclk3_counter" = "E3"
+    Info (12134): Parameter "extclk3_divide_by" = "1"
+    Info (12134): Parameter "extclk3_duty_cycle" = "50"
+    Info (12134): Parameter "extclk3_multiply_by" = "1"
+    Info (12134): Parameter "extclk3_phase_shift" = "0"
+    Info (12134): Parameter "extclk3_time_delay" = "0"
+    Info (12134): Parameter "feedback_source" = "CLK0"
+    Info (12134): Parameter "g0_high" = "1"
+    Info (12134): Parameter "g0_initial" = "1"
+    Info (12134): Parameter "g0_low" = "1"
+    Info (12134): Parameter "g0_mode" = "BYPASS"
+    Info (12134): Parameter "g0_ph" = "0"
+    Info (12134): Parameter "g0_time_delay" = "0"
+    Info (12134): Parameter "g1_high" = "1"
+    Info (12134): Parameter "g1_initial" = "1"
+    Info (12134): Parameter "g1_low" = "1"
+    Info (12134): Parameter "g1_mode" = "BYPASS"
+    Info (12134): Parameter "g1_ph" = "0"
+    Info (12134): Parameter "g1_time_delay" = "0"
+    Info (12134): Parameter "g2_high" = "1"
+    Info (12134): Parameter "g2_initial" = "1"
+    Info (12134): Parameter "g2_low" = "1"
+    Info (12134): Parameter "g2_mode" = "BYPASS"
+    Info (12134): Parameter "g2_ph" = "0"
+    Info (12134): Parameter "g2_time_delay" = "0"
+    Info (12134): Parameter "g3_high" = "1"
+    Info (12134): Parameter "g3_initial" = "1"
+    Info (12134): Parameter "g3_low" = "1"
+    Info (12134): Parameter "g3_mode" = "BYPASS"
+    Info (12134): Parameter "g3_ph" = "0"
+    Info (12134): Parameter "g3_time_delay" = "0"
+    Info (12134): Parameter "gate_lock_counter" = "0"
+    Info (12134): Parameter "gate_lock_signal" = "NO"
+    Info (12134): Parameter "inclk0_input_frequency" = "20000"
+    Info (12134): Parameter "inclk1_input_frequency" = "0"
+    Info (12134): Parameter "intended_device_family" = "Cyclone V"
+    Info (12134): Parameter "invalid_lock_multiplier" = "5"
+    Info (12134): Parameter "l0_high" = "1"
+    Info (12134): Parameter "l0_initial" = "1"
+    Info (12134): Parameter "l0_low" = "1"
+    Info (12134): Parameter "l0_mode" = "BYPASS"
+    Info (12134): Parameter "l0_ph" = "0"
+    Info (12134): Parameter "l0_time_delay" = "0"
+    Info (12134): Parameter "l1_high" = "1"
+    Info (12134): Parameter "l1_initial" = "1"
+    Info (12134): Parameter "l1_low" = "1"
+    Info (12134): Parameter "l1_mode" = "BYPASS"
+    Info (12134): Parameter "l1_ph" = "0"
+    Info (12134): Parameter "l1_time_delay" = "0"
+    Info (12134): Parameter "lock_high" = "1"
+    Info (12134): Parameter "lock_low" = "1"
+    Info (12134): Parameter "lock_window_ui" = " 0.05"
+    Info (12134): Parameter "lock_window_ui_bits" = "UNUSED"
+    Info (12134): Parameter "loop_filter_c" = "5"
+    Info (12134): Parameter "loop_filter_c_bits" = "9999"
+    Info (12134): Parameter "loop_filter_r" = " 1.000000"
+    Info (12134): Parameter "loop_filter_r_bits" = "9999"
+    Info (12134): Parameter "lpm_hint" = "UNUSED"
+    Info (12134): Parameter "lpm_type" = "altpll"
+    Info (12134): Parameter "m" = "0"
+    Info (12134): Parameter "m2" = "1"
+    Info (12134): Parameter "m_initial" = "0"
+    Info (12134): Parameter "m_ph" = "0"
+    Info (12134): Parameter "m_test_source" = "5"
+    Info (12134): Parameter "m_time_delay" = "0"
+    Info (12134): Parameter "n" = "1"
+    Info (12134): Parameter "n2" = "1"
+    Info (12134): Parameter "n_time_delay" = "0"
+    Info (12134): Parameter "operation_mode" = "NORMAL"
+    Info (12134): Parameter "pfd_max" = "0"
+    Info (12134): Parameter "pfd_min" = "0"
+    Info (12134): Parameter "pll_type" = "AUTO"
+    Info (12134): Parameter "port_activeclock" = "PORT_UNUSED"
+    Info (12134): Parameter "port_areset" = "PORT_USED"
+    Info (12134): Parameter "port_clk0" = "PORT_USED"
+    Info (12134): Parameter "port_clk1" = "PORT_UNUSED"
+    Info (12134): Parameter "port_clk2" = "PORT_UNUSED"
+    Info (12134): Parameter "port_clk3" = "PORT_UNUSED"
+    Info (12134): Parameter "port_clk4" = "PORT_UNUSED"
+    Info (12134): Parameter "port_clk5" = "PORT_CONNECTIVITY"
+    Info (12134): Parameter "port_clk6" = "PORT_UNUSED"
+    Info (12134): Parameter "port_clk7" = "PORT_UNUSED"
+    Info (12134): Parameter "port_clk8" = "PORT_UNUSED"
+    Info (12134): Parameter "port_clk9" = "PORT_UNUSED"
+    Info (12134): Parameter "port_clkbad0" = "PORT_CONNECTIVITY"
+    Info (12134): Parameter "port_clkbad1" = "PORT_CONNECTIVITY"
+    Info (12134): Parameter "port_clkena0" = "PORT_CONNECTIVITY"
+    Info (12134): Parameter "port_clkena1" = "PORT_CONNECTIVITY"
+    Info (12134): Parameter "port_clkena2" = "PORT_CONNECTIVITY"
+    Info (12134): Parameter "port_clkena3" = "PORT_CONNECTIVITY"
+    Info (12134): Parameter "port_clkena4" = "PORT_CONNECTIVITY"
+    Info (12134): Parameter "port_clkena5" = "PORT_CONNECTIVITY"
+    Info (12134): Parameter "port_clkloss" = "PORT_CONNECTIVITY"
+    Info (12134): Parameter "port_clkswitch" = "PORT_CONNECTIVITY"
+    Info (12134): Parameter "port_configupdate" = "PORT_CONNECTIVITY"
+    Info (12134): Parameter "port_enable0" = "PORT_CONNECTIVITY"
+    Info (12134): Parameter "port_enable1" = "PORT_CONNECTIVITY"
+    Info (12134): Parameter "port_extclk0" = "PORT_CONNECTIVITY"
+    Info (12134): Parameter "port_extclk1" = "PORT_CONNECTIVITY"
+    Info (12134): Parameter "port_extclk2" = "PORT_CONNECTIVITY"
+    Info (12134): Parameter "port_extclk3" = "PORT_CONNECTIVITY"
+    Info (12134): Parameter "port_extclkena0" = "PORT_CONNECTIVITY"
+    Info (12134): Parameter "port_extclkena1" = "PORT_CONNECTIVITY"
+    Info (12134): Parameter "port_extclkena2" = "PORT_CONNECTIVITY"
+    Info (12134): Parameter "port_extclkena3" = "PORT_CONNECTIVITY"
+    Info (12134): Parameter "port_fbin" = "PORT_CONNECTIVITY"
+    Info (12134): Parameter "port_fbout" = "PORT_CONNECTIVITY"
+    Info (12134): Parameter "port_inclk0" = "PORT_USED"
+    Info (12134): Parameter "port_inclk1" = "PORT_UNUSED"
+    Info (12134): Parameter "port_locked" = "PORT_USED"
+    Info (12134): Parameter "port_pfdena" = "PORT_CONNECTIVITY"
+    Info (12134): Parameter "port_phasecounterselect" = "PORT_CONNECTIVITY"
+    Info (12134): Parameter "port_phasedone" = "PORT_CONNECTIVITY"
+    Info (12134): Parameter "port_phasestep" = "PORT_CONNECTIVITY"
+    Info (12134): Parameter "port_phaseupdown" = "PORT_CONNECTIVITY"
+    Info (12134): Parameter "port_pllena" = "PORT_CONNECTIVITY"
+    Info (12134): Parameter "port_scanaclr" = "PORT_CONNECTIVITY"
+    Info (12134): Parameter "port_scanclk" = "PORT_CONNECTIVITY"
+    Info (12134): Parameter "port_scanclkena" = "PORT_CONNECTIVITY"
+    Info (12134): Parameter "port_scandata" = "PORT_CONNECTIVITY"
+    Info (12134): Parameter "port_scandataout" = "PORT_CONNECTIVITY"
+    Info (12134): Parameter "port_scandone" = "PORT_CONNECTIVITY"
+    Info (12134): Parameter "port_scanread" = "PORT_CONNECTIVITY"
+    Info (12134): Parameter "port_scanwrite" = "PORT_CONNECTIVITY"
+    Info (12134): Parameter "port_sclkout0" = "PORT_CONNECTIVITY"
+    Info (12134): Parameter "port_sclkout1" = "PORT_CONNECTIVITY"
+    Info (12134): Parameter "port_vcooverrange" = "PORT_CONNECTIVITY"
+    Info (12134): Parameter "port_vcounderrange" = "PORT_CONNECTIVITY"
+    Info (12134): Parameter "primary_clock" = "INCLK0"
+    Info (12134): Parameter "qualify_conf_done" = "OFF"
+    Info (12134): Parameter "scan_chain" = "LONG"
+    Info (12134): Parameter "scan_chain_mif_file" = "UNUSED"
+    Info (12134): Parameter "sclkout0_phase_shift" = "0"
+    Info (12134): Parameter "sclkout1_phase_shift" = "0"
+    Info (12134): Parameter "self_reset_on_gated_loss_lock" = "OFF"
+    Info (12134): Parameter "self_reset_on_loss_lock" = "OFF"
+    Info (12134): Parameter "sim_gate_lock_device_behavior" = "OFF"
+    Info (12134): Parameter "skip_vco" = "OFF"
+    Info (12134): Parameter "spread_frequency" = "0"
+    Info (12134): Parameter "ss" = "1"
+    Info (12134): Parameter "switch_over_counter" = "0"
+    Info (12134): Parameter "switch_over_on_gated_lock" = "OFF"
+    Info (12134): Parameter "switch_over_on_lossclk" = "OFF"
+    Info (12134): Parameter "switch_over_type" = "AUTO"
+    Info (12134): Parameter "using_fbmimicbidir_port" = "OFF"
+    Info (12134): Parameter "valid_lock_multiplier" = "1"
+    Info (12134): Parameter "vco_center" = "0"
+    Info (12134): Parameter "vco_divide_by" = "0"
+    Info (12134): Parameter "vco_frequency_control" = "AUTO"
+    Info (12134): Parameter "vco_max" = "0"
+    Info (12134): Parameter "vco_min" = "0"
+    Info (12134): Parameter "vco_multiply_by" = "0"
+    Info (12134): Parameter "vco_phase_shift_step" = "0"
+    Info (12134): Parameter "vco_post_scale" = "0"
+    Info (12134): Parameter "vco_range_detector_high_bits" = "UNUSED"
+    Info (12134): Parameter "vco_range_detector_low_bits" = "UNUSED"
+    Info (12134): Parameter "width_clock" = "5"
+    Info (12134): Parameter "width_phasecounterselect" = "4"
+Info (12021): Found 1 design units, including 1 entities, in source file db/altpll_r9ua.tdf
+    Info (12023): Found entity 1: altpll_r9ua File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/db/altpll_r9ua.tdf Line: 25
+Info (12128): Elaborating entity "altpll_r9ua" for hierarchy "video_pll:pll|altpll:pll|altpll_r9ua:auto_generated" File: c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/altpll.tdf Line: 897
+Info (12128): Elaborating entity "ps2_receiver" for hierarchy "ps2_receiver:rx" File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/microastra_top.vhd Line: 41
+Info (12128): Elaborating entity "ps2_events" for hierarchy "ps2_events:events" File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/microastra_top.vhd Line: 42
+Info (12128): Elaborating entity "keyboard_ascii" for hierarchy "keyboard_ascii:keyboard" File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/microastra_top.vhd Line: 43
+Info (12128): Elaborating entity "jtag_import" for hierarchy "jtag_import:loader" File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/microastra_top.vhd Line: 44
+Info (12128): Elaborating entity "altsyncram" for hierarchy "jtag_import:loader|altsyncram:staging" File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/jtag_import.vhd Line: 17
+Info (12130): Elaborated megafunction instantiation "jtag_import:loader|altsyncram:staging" File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/jtag_import.vhd Line: 17
+Info (12133): Instantiated megafunction "jtag_import:loader|altsyncram:staging" with the following parameter: File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/jtag_import.vhd Line: 17
+    Info (12134): Parameter "address_aclr_a" = "UNUSED"
+    Info (12134): Parameter "address_aclr_b" = "NONE"
+    Info (12134): Parameter "address_reg_b" = "CLOCK1"
+    Info (12134): Parameter "byte_size" = "8"
+    Info (12134): Parameter "byteena_aclr_a" = "UNUSED"
+    Info (12134): Parameter "byteena_aclr_b" = "NONE"
+    Info (12134): Parameter "byteena_reg_b" = "CLOCK1"
+    Info (12134): Parameter "clock_enable_core_a" = "USE_INPUT_CLKEN"
+    Info (12134): Parameter "clock_enable_core_b" = "USE_INPUT_CLKEN"
+    Info (12134): Parameter "clock_enable_input_a" = "NORMAL"
+    Info (12134): Parameter "clock_enable_input_b" = "NORMAL"
+    Info (12134): Parameter "clock_enable_output_a" = "NORMAL"
+    Info (12134): Parameter "clock_enable_output_b" = "NORMAL"
+    Info (12134): Parameter "intended_device_family" = "Cyclone V"
+    Info (12134): Parameter "ecc_pipeline_stage_enabled" = "FALSE"
+    Info (12134): Parameter "enable_ecc" = "FALSE"
+    Info (12134): Parameter "implement_in_les" = "OFF"
+    Info (12134): Parameter "indata_aclr_a" = "UNUSED"
+    Info (12134): Parameter "indata_aclr_b" = "NONE"
+    Info (12134): Parameter "indata_reg_b" = "CLOCK1"
+    Info (12134): Parameter "init_file" = "staging.mif"
+    Info (12134): Parameter "init_file_layout" = "PORT_A"
+    Info (12134): Parameter "maximum_depth" = "0"
+    Info (12134): Parameter "numwords_a" = "131072"
+    Info (12134): Parameter "numwords_b" = "0"
+    Info (12134): Parameter "operation_mode" = "ROM"
+    Info (12134): Parameter "outdata_aclr_a" = "NONE"
+    Info (12134): Parameter "outdata_aclr_b" = "NONE"
+    Info (12134): Parameter "outdata_reg_a" = "UNREGISTERED"
+    Info (12134): Parameter "outdata_reg_b" = "UNREGISTERED"
+    Info (12134): Parameter "power_up_uninitialized" = "FALSE"
+    Info (12134): Parameter "ram_block_type" = "AUTO"
+    Info (12134): Parameter "rdcontrol_aclr_b" = "NONE"
+    Info (12134): Parameter "rdcontrol_reg_b" = "CLOCK1"
+    Info (12134): Parameter "read_during_write_mode_mixed_ports" = "DONT_CARE"
+    Info (12134): Parameter "read_during_write_mode_port_a" = "NEW_DATA_NO_NBE_READ"
+    Info (12134): Parameter "read_during_write_mode_port_b" = "NEW_DATA_NO_NBE_READ"
+    Info (12134): Parameter "stratixiv_m144k_allow_dual_clocks" = "ON"
+    Info (12134): Parameter "width_a" = "8"
+    Info (12134): Parameter "width_b" = "1"
+    Info (12134): Parameter "width_byteena_a" = "1"
+    Info (12134): Parameter "width_byteena_b" = "1"
+    Info (12134): Parameter "width_eccstatus" = "3"
+    Info (12134): Parameter "widthad_a" = "17"
+    Info (12134): Parameter "widthad_b" = "1"
+    Info (12134): Parameter "wrcontrol_aclr_a" = "UNUSED"
+    Info (12134): Parameter "wrcontrol_aclr_b" = "NONE"
+    Info (12134): Parameter "wrcontrol_wraddress_reg_b" = "CLOCK1"
+    Info (12134): Parameter "lpm_hint" = "ENABLE_RUNTIME_MOD=YES,INSTANCE_NAME=AS15"
+    Info (12134): Parameter "lpm_type" = "altsyncram"
+Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_0624.tdf
+    Info (12023): Found entity 1: altsyncram_0624 File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/db/altsyncram_0624.tdf Line: 27
+Info (12128): Elaborating entity "altsyncram_0624" for hierarchy "jtag_import:loader|altsyncram:staging|altsyncram_0624:auto_generated" File: c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/altsyncram.tdf Line: 791
+Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_gl03.tdf
+    Info (12023): Found entity 1: altsyncram_gl03 File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/db/altsyncram_gl03.tdf Line: 33
+Info (12128): Elaborating entity "altsyncram_gl03" for hierarchy "jtag_import:loader|altsyncram:staging|altsyncram_0624:auto_generated|altsyncram_gl03:altsyncram1" File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/db/altsyncram_0624.tdf Line: 34
+Info (12021): Found 1 design units, including 1 entities, in source file db/decode_tma.tdf
+    Info (12023): Found entity 1: decode_tma File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/db/decode_tma.tdf Line: 22
+Info (12128): Elaborating entity "decode_tma" for hierarchy "jtag_import:loader|altsyncram:staging|altsyncram_0624:auto_generated|altsyncram_gl03:altsyncram1|decode_tma:decode4" File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/db/altsyncram_gl03.tdf Line: 47
+Info (12021): Found 1 design units, including 1 entities, in source file db/decode_m2a.tdf
+    Info (12023): Found entity 1: decode_m2a File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/db/decode_m2a.tdf Line: 22
+Info (12128): Elaborating entity "decode_m2a" for hierarchy "jtag_import:loader|altsyncram:staging|altsyncram_0624:auto_generated|altsyncram_gl03:altsyncram1|decode_m2a:rden_decode_a" File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/db/altsyncram_gl03.tdf Line: 49
+Info (12021): Found 1 design units, including 1 entities, in source file db/mux_dhb.tdf
+    Info (12023): Found entity 1: mux_dhb File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/db/mux_dhb.tdf Line: 22
+Info (12128): Elaborating entity "mux_dhb" for hierarchy "jtag_import:loader|altsyncram:staging|altsyncram_0624:auto_generated|altsyncram_gl03:altsyncram1|mux_dhb:mux6" File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/db/altsyncram_gl03.tdf Line: 51
+Info (12128): Elaborating entity "sld_mod_ram_rom" for hierarchy "jtag_import:loader|altsyncram:staging|altsyncram_0624:auto_generated|sld_mod_ram_rom:mgl_prim2" File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/db/altsyncram_0624.tdf Line: 35
+Info (12130): Elaborated megafunction instantiation "jtag_import:loader|altsyncram:staging|altsyncram_0624:auto_generated|sld_mod_ram_rom:mgl_prim2" File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/db/altsyncram_0624.tdf Line: 35
+Info (12133): Instantiated megafunction "jtag_import:loader|altsyncram:staging|altsyncram_0624:auto_generated|sld_mod_ram_rom:mgl_prim2" with the following parameter: File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/db/altsyncram_0624.tdf Line: 35
+    Info (12134): Parameter "CVALUE" = "00000000"
+    Info (12134): Parameter "IS_DATA_IN_RAM" = "1"
+    Info (12134): Parameter "IS_READABLE" = "1"
+    Info (12134): Parameter "NODE_NAME" = "1095971125"
+    Info (12134): Parameter "NUMWORDS" = "131072"
+    Info (12134): Parameter "SHIFT_COUNT_BITS" = "4"
+    Info (12134): Parameter "WIDTH_WORD" = "8"
+    Info (12134): Parameter "WIDTHAD" = "17"
+Info (12128): Elaborating entity "sld_jtag_endpoint_adapter" for hierarchy "jtag_import:loader|altsyncram:staging|altsyncram_0624:auto_generated|sld_mod_ram_rom:mgl_prim2|sld_jtag_endpoint_adapter:jtag_signal_adapter" File: c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/sld_mod_ram_rom.vhd Line: 302
+Info (12128): Elaborating entity "sld_jtag_endpoint_adapter_impl" for hierarchy "jtag_import:loader|altsyncram:staging|altsyncram_0624:auto_generated|sld_mod_ram_rom:mgl_prim2|sld_jtag_endpoint_adapter:jtag_signal_adapter|sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst" File: c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/sld_jtag_endpoint_adapter.vhd Line: 232
+Info (12128): Elaborating entity "sld_rom_sr" for hierarchy "jtag_import:loader|altsyncram:staging|altsyncram_0624:auto_generated|sld_mod_ram_rom:mgl_prim2|sld_rom_sr:\ram_rom_logic_gen:name_gen:info_rom_sr" File: c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/sld_mod_ram_rom.vhd Line: 828
+Info (12128): Elaborating entity "altsyncram" for hierarchy "jtag_import:loader|altsyncram:mailbox" File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/jtag_import.vhd Line: 22
+Info (12130): Elaborated megafunction instantiation "jtag_import:loader|altsyncram:mailbox" File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/jtag_import.vhd Line: 22
+Info (12133): Instantiated megafunction "jtag_import:loader|altsyncram:mailbox" with the following parameter: File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/jtag_import.vhd Line: 22
+    Info (12134): Parameter "address_aclr_a" = "UNUSED"
+    Info (12134): Parameter "address_aclr_b" = "NONE"
+    Info (12134): Parameter "address_reg_b" = "CLOCK1"
+    Info (12134): Parameter "byte_size" = "8"
+    Info (12134): Parameter "byteena_aclr_a" = "UNUSED"
+    Info (12134): Parameter "byteena_aclr_b" = "NONE"
+    Info (12134): Parameter "byteena_reg_b" = "CLOCK1"
+    Info (12134): Parameter "clock_enable_core_a" = "USE_INPUT_CLKEN"
+    Info (12134): Parameter "clock_enable_core_b" = "USE_INPUT_CLKEN"
+    Info (12134): Parameter "clock_enable_input_a" = "NORMAL"
+    Info (12134): Parameter "clock_enable_input_b" = "NORMAL"
+    Info (12134): Parameter "clock_enable_output_a" = "NORMAL"
+    Info (12134): Parameter "clock_enable_output_b" = "NORMAL"
+    Info (12134): Parameter "intended_device_family" = "Cyclone V"
+    Info (12134): Parameter "ecc_pipeline_stage_enabled" = "FALSE"
+    Info (12134): Parameter "enable_ecc" = "FALSE"
+    Info (12134): Parameter "implement_in_les" = "OFF"
+    Info (12134): Parameter "indata_aclr_a" = "UNUSED"
+    Info (12134): Parameter "indata_aclr_b" = "NONE"
+    Info (12134): Parameter "indata_reg_b" = "CLOCK1"
+    Info (12134): Parameter "init_file" = "UNUSED"
+    Info (12134): Parameter "init_file_layout" = "PORT_A"
+    Info (12134): Parameter "maximum_depth" = "0"
+    Info (12134): Parameter "numwords_a" = "2"
+    Info (12134): Parameter "numwords_b" = "0"
+    Info (12134): Parameter "operation_mode" = "SINGLE_PORT"
+    Info (12134): Parameter "outdata_aclr_a" = "NONE"
+    Info (12134): Parameter "outdata_aclr_b" = "NONE"
+    Info (12134): Parameter "outdata_reg_a" = "UNREGISTERED"
+    Info (12134): Parameter "outdata_reg_b" = "UNREGISTERED"
+    Info (12134): Parameter "power_up_uninitialized" = "FALSE"
+    Info (12134): Parameter "ram_block_type" = "AUTO"
+    Info (12134): Parameter "rdcontrol_aclr_b" = "NONE"
+    Info (12134): Parameter "rdcontrol_reg_b" = "CLOCK1"
+    Info (12134): Parameter "read_during_write_mode_mixed_ports" = "DONT_CARE"
+    Info (12134): Parameter "read_during_write_mode_port_a" = "NEW_DATA_NO_NBE_READ"
+    Info (12134): Parameter "read_during_write_mode_port_b" = "NEW_DATA_NO_NBE_READ"
+    Info (12134): Parameter "stratixiv_m144k_allow_dual_clocks" = "ON"
+    Info (12134): Parameter "width_a" = "32"
+    Info (12134): Parameter "width_b" = "1"
+    Info (12134): Parameter "width_byteena_a" = "1"
+    Info (12134): Parameter "width_byteena_b" = "1"
+    Info (12134): Parameter "width_eccstatus" = "3"
+    Info (12134): Parameter "widthad_a" = "1"
+    Info (12134): Parameter "widthad_b" = "1"
+    Info (12134): Parameter "wrcontrol_aclr_a" = "UNUSED"
+    Info (12134): Parameter "wrcontrol_aclr_b" = "NONE"
+    Info (12134): Parameter "wrcontrol_wraddress_reg_b" = "CLOCK1"
+    Info (12134): Parameter "lpm_hint" = "ENABLE_RUNTIME_MOD=YES,INSTANCE_NAME=CM15"
+    Info (12134): Parameter "lpm_type" = "altsyncram"
+Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_pr14.tdf
+    Info (12023): Found entity 1: altsyncram_pr14 File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/db/altsyncram_pr14.tdf Line: 27
+Info (12128): Elaborating entity "altsyncram_pr14" for hierarchy "jtag_import:loader|altsyncram:mailbox|altsyncram_pr14:auto_generated" File: c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/altsyncram.tdf Line: 791
+Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_f8v2.tdf
+    Info (12023): Found entity 1: altsyncram_f8v2 File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/db/altsyncram_f8v2.tdf Line: 27
+Info (12128): Elaborating entity "altsyncram_f8v2" for hierarchy "jtag_import:loader|altsyncram:mailbox|altsyncram_pr14:auto_generated|altsyncram_f8v2:altsyncram1" File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/db/altsyncram_pr14.tdf Line: 36
+Info (12128): Elaborating entity "sld_mod_ram_rom" for hierarchy "jtag_import:loader|altsyncram:mailbox|altsyncram_pr14:auto_generated|sld_mod_ram_rom:mgl_prim2" File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/db/altsyncram_pr14.tdf Line: 37
+Info (12130): Elaborated megafunction instantiation "jtag_import:loader|altsyncram:mailbox|altsyncram_pr14:auto_generated|sld_mod_ram_rom:mgl_prim2" File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/db/altsyncram_pr14.tdf Line: 37
+Info (12133): Instantiated megafunction "jtag_import:loader|altsyncram:mailbox|altsyncram_pr14:auto_generated|sld_mod_ram_rom:mgl_prim2" with the following parameter: File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/db/altsyncram_pr14.tdf Line: 37
+    Info (12134): Parameter "CVALUE" = "00000000000000000000000000000000"
+    Info (12134): Parameter "IS_DATA_IN_RAM" = "1"
+    Info (12134): Parameter "IS_READABLE" = "1"
+    Info (12134): Parameter "NODE_NAME" = "1129132341"
+    Info (12134): Parameter "NUMWORDS" = "2"
+    Info (12134): Parameter "SHIFT_COUNT_BITS" = "6"
+    Info (12134): Parameter "WIDTH_WORD" = "32"
+    Info (12134): Parameter "WIDTHAD" = "1"
+Info (12128): Elaborating entity "microastra_console" for hierarchy "microastra_console:console" File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/microastra_top.vhd Line: 45
+Warning (10036): Verilog HDL or VHDL warning at microastra_console.vhd(63): object "progress" assigned a value but never read File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/microastra_console.vhd Line: 63
+Info (12128): Elaborating entity "key_fifo" for hierarchy "microastra_console:console|key_fifo:fifo" File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/microastra_console.vhd Line: 200
+Info (12128): Elaborating entity "source_editor" for hierarchy "microastra_console:console|source_editor:editor" File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/microastra_console.vhd Line: 201
+Info (12128): Elaborating entity "source_assembler" for hierarchy "microastra_console:console|source_assembler:assembler" File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/microastra_console.vhd Line: 203
+Info (12128): Elaborating entity "expression_eval" for hierarchy "microastra_console:console|source_assembler:assembler|expression_eval:evaluator" File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/source_assembler.vhd Line: 109
+Info (12128): Elaborating entity "line_parser" for hierarchy "microastra_console:console|source_assembler:assembler|line_parser:lexer" File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/source_assembler.vhd Line: 111
+Info (12128): Elaborating entity "microsex_core" for hierarchy "microastra_console:console|microsex_core:core" File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/microastra_console.vhd Line: 204
+Info (12128): Elaborating entity "peripheral_bus" for hierarchy "microastra_console:console|peripheral_bus:bus_interface" File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/microastra_console.vhd Line: 211
+Warning (10036): Verilog HDL or VHDL warning at peripheral_bus.vhd(31): object "elapsed" assigned a value but never read File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/peripheral_bus.vhd Line: 31
+Info (12128): Elaborating entity "lcd_hps" for hierarchy "lcd_hps:lcd" File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/microastra_top.vhd Line: 50
+Info (12128): Elaborating entity "altsyncram" for hierarchy "lcd_hps:lcd|altsyncram:rom" File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/lcd/lcd_hps.sv Line: 67
+Info (12130): Elaborated megafunction instantiation "lcd_hps:lcd|altsyncram:rom" File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/lcd/lcd_hps.sv Line: 67
+Info (12133): Instantiated megafunction "lcd_hps:lcd|altsyncram:rom" with the following parameter: File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/lcd/lcd_hps.sv Line: 67
+    Info (12134): Parameter "operation_mode" = "ROM"
+    Info (12134): Parameter "width_a" = "32"
+    Info (12134): Parameter "widthad_a" = "12"
+    Info (12134): Parameter "numwords_a" = "4096"
+    Info (12134): Parameter "outdata_reg_a" = "UNREGISTERED"
+    Info (12134): Parameter "init_file" = "lcd/firmware.mif"
+    Info (12134): Parameter "intended_device_family" = "Cyclone V"
+Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_h131.tdf
+    Info (12023): Found entity 1: altsyncram_h131 File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/db/altsyncram_h131.tdf Line: 27
+Info (12128): Elaborating entity "altsyncram_h131" for hierarchy "lcd_hps:lcd|altsyncram:rom|altsyncram_h131:auto_generated" File: c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/altsyncram.tdf Line: 791
+Info (12128): Elaborating entity "lcd_io_border" for hierarchy "lcd_hps:lcd|lcd_io_border:border" File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/lcd/lcd_hps.sv Line: 75
+Info (12128): Elaborating entity "text_video" for hierarchy "text_video:video" File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/microastra_top.vhd Line: 51
+Info (12128): Elaborating entity "vga_timing" for hierarchy "text_video:video|vga_timing:timing" File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/text_video.vhd Line: 26
+Info (11170): Starting IP generation for the debug fabric: alt_sld_fab.
+Info (11172): 2026.12.10.19:40:30 Progress: Loading sld19af9b11/alt_sld_fab_wrapper_hw.tcl
+Info (11172): Alt_sld_fab.alt_sld_fab: SLD fabric agents which did not specify prefer_host were connected to JTAG
+Info (11172): Alt_sld_fab: Generating alt_sld_fab "alt_sld_fab" for QUARTUS_SYNTH
+Info (11172): Alt_sld_fab: "alt_sld_fab" instantiated alt_sld_fab "alt_sld_fab"
+Info (11172): Presplit: "alt_sld_fab" instantiated altera_super_splitter "presplit"
+Info (11172): Splitter: "alt_sld_fab" instantiated altera_sld_splitter "splitter"
+Info (11172): Sldfabric: "alt_sld_fab" instantiated altera_sld_jtag_hub "sldfabric"
+Info (11172): Ident: "alt_sld_fab" instantiated altera_connection_identification_hub "ident"
+Info (11172): Alt_sld_fab: Done "alt_sld_fab" with 6 modules, 6 files
+Info (11171): Finished IP generation for the debug fabric: alt_sld_fab.
+Info (12021): Found 1 design units, including 1 entities, in source file db/ip/sld19af9b11/alt_sld_fab.v
+    Info (12023): Found entity 1: alt_sld_fab File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/db/ip/sld19af9b11/alt_sld_fab.v Line: 9
+Info (12021): Found 1 design units, including 1 entities, in source file db/ip/sld19af9b11/submodules/alt_sld_fab_alt_sld_fab.v
+    Info (12023): Found entity 1: alt_sld_fab_alt_sld_fab File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/db/ip/sld19af9b11/submodules/alt_sld_fab_alt_sld_fab.v Line: 9
+Info (12021): Found 1 design units, including 1 entities, in source file db/ip/sld19af9b11/submodules/alt_sld_fab_alt_sld_fab_ident.sv
+    Info (12023): Found entity 1: alt_sld_fab_alt_sld_fab_ident File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/db/ip/sld19af9b11/submodules/alt_sld_fab_alt_sld_fab_ident.sv Line: 33
+Info (12021): Found 1 design units, including 1 entities, in source file db/ip/sld19af9b11/submodules/alt_sld_fab_alt_sld_fab_presplit.sv
+    Info (12023): Found entity 1: alt_sld_fab_alt_sld_fab_presplit File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/db/ip/sld19af9b11/submodules/alt_sld_fab_alt_sld_fab_presplit.sv Line: 3
+Info (12021): Found 2 design units, including 1 entities, in source file db/ip/sld19af9b11/submodules/alt_sld_fab_alt_sld_fab_sldfabric.vhd
+    Info (12022): Found design unit 1: alt_sld_fab_alt_sld_fab_sldfabric-rtl File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/db/ip/sld19af9b11/submodules/alt_sld_fab_alt_sld_fab_sldfabric.vhd Line: 142
+    Info (12023): Found entity 1: alt_sld_fab_alt_sld_fab_sldfabric File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/db/ip/sld19af9b11/submodules/alt_sld_fab_alt_sld_fab_sldfabric.vhd Line: 11
+Info (12021): Found 1 design units, including 1 entities, in source file db/ip/sld19af9b11/submodules/alt_sld_fab_alt_sld_fab_splitter.sv
+    Info (12023): Found entity 1: alt_sld_fab_alt_sld_fab_splitter File: C:/Users/machi/Desktop/MICROASTRA/build/hall_panel_vga/db/ip/sld19af9b11/submodules/alt_sld_fab_alt_sld_fab_splitter.sv Line: 3
+Info: Quartus Prime Analysis & Elaboration was successful. 0 errors, 2 warnings
+    Info: Peak virtual memory: 5310 megabytes
+    Info: Processing ended: Thu Dec 10 19:40:57 2026
+    Info: Elapsed time: 00:01:48
+    Info: Total CPU time (on all processors): 00:02:29

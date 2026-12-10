@@ -1,0 +1,209 @@
+set_global_assignment -name FAMILY "Cyclone V"
+set_global_assignment -name DEVICE 5CSXFC6D6F31C6
+set_global_assignment -name TOP_LEVEL_ENTITY microastra_top
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output
+set_global_assignment -name VHDL_INPUT_VERSION VHDL_2008
+set_global_assignment -name VHDL_FILE microsex_decode_pkg.vhd
+set_global_assignment -name VHDL_FILE microsex_pkg.vhd
+set_global_assignment -name VHDL_FILE microsex_core.vhd
+set_global_assignment -name VHDL_FILE text_pkg.vhd
+set_global_assignment -name VHDL_FILE assembler_table_pkg.vhd
+set_global_assignment -name VHDL_FILE expression_eval.vhd
+set_global_assignment -name VHDL_FILE line_parser.vhd
+set_global_assignment -name VHDL_FILE source_assembler.vhd
+set_global_assignment -name VHDL_FILE source_editor.vhd
+set_global_assignment -name VHDL_FILE key_fifo.vhd
+set_global_assignment -name VHDL_FILE keyboard_ascii.vhd
+set_global_assignment -name VHDL_FILE ui_assets_pkg.vhd
+set_global_assignment -name VHDL_FILE ps2_receiver.vhd
+set_global_assignment -name VHDL_FILE ps2_events.vhd
+set_global_assignment -name VHDL_FILE vga_timing.vhd
+set_global_assignment -name VHDL_FILE text_video.vhd
+set_global_assignment -name VHDL_FILE video_pll.vhd
+set_global_assignment -name VHDL_FILE peripheral_bus.vhd
+set_global_assignment -name VHDL_FILE microastra_console.vhd
+set_global_assignment -name VHDL_FILE jtag_import.vhd
+set_global_assignment -name VHDL_FILE microastra_top.vhd
+set_global_assignment -name SDC_FILE microastra.sdc
+set_global_assignment -name NUM_PARALLEL_PROCESSORS 16
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS "AS INPUT TRI-STATED"
+# Board pins are listed below so Quartus can round-trip the QSF without sourcing Tcl.
+set_location_assignment PIN_AF14 -to CLOCK_50
+set_location_assignment PIN_AB25 -to PS2_CLK
+set_location_assignment PIN_AA25 -to PS2_DAT
+set_location_assignment PIN_AK29 -to VGA_R[0]
+set_location_assignment PIN_AK28 -to VGA_R[1]
+set_location_assignment PIN_AK27 -to VGA_R[2]
+set_location_assignment PIN_AJ27 -to VGA_R[3]
+set_location_assignment PIN_AH27 -to VGA_R[4]
+set_location_assignment PIN_AF26 -to VGA_R[5]
+set_location_assignment PIN_AG26 -to VGA_R[6]
+set_location_assignment PIN_AJ26 -to VGA_R[7]
+set_location_assignment PIN_AK26 -to VGA_G[0]
+set_location_assignment PIN_AJ25 -to VGA_G[1]
+set_location_assignment PIN_AH25 -to VGA_G[2]
+set_location_assignment PIN_AK24 -to VGA_G[3]
+set_location_assignment PIN_AJ24 -to VGA_G[4]
+set_location_assignment PIN_AH24 -to VGA_G[5]
+set_location_assignment PIN_AK23 -to VGA_G[6]
+set_location_assignment PIN_AH23 -to VGA_G[7]
+set_location_assignment PIN_AJ21 -to VGA_B[0]
+set_location_assignment PIN_AJ20 -to VGA_B[1]
+set_location_assignment PIN_AH20 -to VGA_B[2]
+set_location_assignment PIN_AJ19 -to VGA_B[3]
+set_location_assignment PIN_AH19 -to VGA_B[4]
+set_location_assignment PIN_AJ17 -to VGA_B[5]
+set_location_assignment PIN_AJ16 -to VGA_B[6]
+set_location_assignment PIN_AK16 -to VGA_B[7]
+set_location_assignment PIN_AK21 -to VGA_CLK
+set_location_assignment PIN_AK22 -to VGA_BLANK_N
+set_location_assignment PIN_AK19 -to VGA_HS
+set_location_assignment PIN_AK18 -to VGA_VS
+set_location_assignment PIN_AJ22 -to VGA_SYNC_N
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to CLOCK_50
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to PS2_CLK
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to PS2_DAT
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_*
+
+set_global_assignment -name LAST_QUARTUS_VERSION "18.1.0 Lite Edition"
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS_NO_OUTPUT_GND "AS INPUT TRI-STATED"
+
+set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
+set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
+set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
+set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
+set_global_assignment -name MAX_CORE_JUNCTION_TEMP 85
+set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 200 LFPM AIRFLOW"
+set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
+set_global_assignment -name TIMING_ANALYZER_MULTICORNER_ANALYSIS ON
+set_global_assignment -name SMART_RECOMPILE ON
+set_global_assignment -name OPTIMIZATION_MODE "AGGRESSIVE POWER"
+set_global_assignment -name FITTER_EFFORT "STANDARD FIT"
+
+
+set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
+set_global_assignment -name SYSTEMVERILOG_FILE lcd/lcd_hps.sv
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HPS_LCM_SPIM_CLK
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HPS_LCM_SPIM_MOSI
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HPS_LCM_SPIM_MISO
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HPS_LCM_SPIM_SS
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HPS_LCM_BK
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HPS_LCM_D_C
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HPS_LCM_RST_N
+set_instance_assignment -name HPS_LOCATION HPSPERIPHERALSPIMASTER_X87_Y55_N111 -entity lcd_io_border -to spim0_inst
+set_instance_assignment -name HPS_LOCATION HPSPERIPHERALGPIO_X87_Y74_N111 -entity lcd_io_border -to gpio_inst
+set_instance_assignment -name HPS_LOCATION HPSINTERFACECLOCKSRESETS_X52_Y78_N111 -entity lcd_hps -to clocks_resets
+set_instance_assignment -name HPS_LOCATION HPSINTERFACEBOOTFROMFPGA_X52_Y74_N111 -entity lcd_hps -to boot_from_fpga
+set_instance_assignment -name HPS_LOCATION HPSINTERFACEHPS2FPGA_X52_Y47_N111 -entity lcd_hps -to hps2fpga
+set_location_assignment PIN_AA24 -to LEDR[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[0]
+set_location_assignment PIN_AB23 -to LEDR[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[1]
+set_location_assignment PIN_AC23 -to LEDR[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[2]
+set_location_assignment PIN_AD24 -to LEDR[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[3]
+set_instance_assignment -name HPS_PARTITION ON -entity lcd_io_border
+set_instance_assignment -name HPS_LOCATION PIN_P16B0T -entity lcd_hps -to border|HPS_LCM_SPIM_CLK[0]
+set_instance_assignment -name HPS_LOCATION PIN_P17A0T -entity lcd_hps -to border|HPS_LCM_SPIM_SS[0]
+set_instance_assignment -name HPS_LOCATION PIN_P16A1T -entity lcd_hps -to border|HPS_LCM_SPIM_MOSI[0]
+set_instance_assignment -name HPS_LOCATION PIN_P16B1T -entity lcd_hps -to border|HPS_LCM_SPIM_MISO[0]
+set_instance_assignment -name HPS_LOCATION PIN_P27A0T -entity lcd_hps -to border|HPS_LCM_RST_N[0]
+set_instance_assignment -name HPS_LOCATION PIN_P26B0T -entity lcd_hps -to border|HPS_LCM_D_C[0]
+set_instance_assignment -name HPS_LOCATION PIN_P25B0T -entity lcd_hps -to border|HPS_LCM_BK[0]
+
+set_location_assignment PIN_W15 -to GPIO_DATA[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to GPIO_DATA[0]
+
+set_location_assignment PIN_AK2 -to GPIO_DATA[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to GPIO_DATA[1]
+
+set_location_assignment PIN_Y16 -to GPIO_DATA[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to GPIO_DATA[2]
+
+set_location_assignment PIN_AK3 -to GPIO_DATA[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to GPIO_DATA[3]
+
+set_location_assignment PIN_AJ1 -to GPIO_DATA[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to GPIO_DATA[4]
+
+set_location_assignment PIN_AJ2 -to GPIO_DATA[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to GPIO_DATA[5]
+
+set_location_assignment PIN_AH2 -to GPIO_DATA[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to GPIO_DATA[6]
+
+set_location_assignment PIN_AH3 -to GPIO_DATA[7]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to GPIO_DATA[7]
+
+set_location_assignment PIN_AH4 -to GPIO_ADDR[13]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to GPIO_ADDR[13]
+
+set_location_assignment PIN_AH5 -to GPIO_ADDR[14]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to GPIO_ADDR[14]
+
+set_location_assignment PIN_AG1 -to GPIO_ADDR[15]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to GPIO_ADDR[15]
+
+set_location_assignment PIN_AG2 -to GPIO_RD
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to GPIO_RD
+
+set_location_assignment PIN_AG3 -to GPIO_WR
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to GPIO_WR
+
+set_location_assignment PIN_AG5 -to GPIO_P
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to GPIO_P
+
+set_location_assignment PIN_AG6 -to ADC_CLOCK
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ADC_CLOCK
+
+set_location_assignment PIN_AG7 -to ADC_START_ALE
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ADC_START_ALE
+
+set_location_assignment PIN_AG8 -to GPIO_ADDR[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to GPIO_ADDR[0]
+
+set_location_assignment PIN_AF4 -to GPIO_ADDR[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to GPIO_ADDR[1]
+
+set_location_assignment PIN_AF5 -to GPIO_ADDR[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to GPIO_ADDR[2]
+
+set_location_assignment PIN_AF6 -to GPIO_ADDR[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to GPIO_ADDR[3]
+
+set_location_assignment PIN_AF8 -to GPIO_ADDR[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to GPIO_ADDR[4]
+
+set_location_assignment PIN_AF9 -to GPIO_ADDR[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to GPIO_ADDR[5]
+
+set_location_assignment PIN_AF10 -to GPIO_ADDR[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to GPIO_ADDR[6]
+
+set_location_assignment PIN_AE7 -to GPIO_ADDR[7]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to GPIO_ADDR[7]
+
+set_location_assignment PIN_AE9 -to GPIO_ADDR[8]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to GPIO_ADDR[8]
+
+set_location_assignment PIN_AE11 -to GPIO_ADDR[9]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to GPIO_ADDR[9]
+
+set_location_assignment PIN_AE12 -to GPIO_ADDR[10]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to GPIO_ADDR[10]
+
+set_location_assignment PIN_AD7 -to GPIO_ADDR[11]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to GPIO_ADDR[11]
+
+set_location_assignment PIN_AD9 -to GPIO_ADDR[12]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to GPIO_ADDR[12]
+set_global_assignment -name VHDL_FILE hall_ltc2308.vhd
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ADC_SCLK
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ADC_DOUT
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ADC_DIN
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ADC_CONVST
+set_location_assignment PIN_W24 -to ADC_SCLK
+set_location_assignment PIN_V23 -to ADC_DOUT
+set_location_assignment PIN_W22 -to ADC_DIN
+set_location_assignment PIN_Y21 -to ADC_CONVST

@@ -1,0 +1,13 @@
+*.bak
+*.log.tmp
+compilacion_entrega/
+db/
+incremental_db/
+output_files/
+work/
+transcript
+*.wlf
+*.qws
+*.aux
+*.toc
+__pycache__/
