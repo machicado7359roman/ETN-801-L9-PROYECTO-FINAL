@@ -413,7 +413,7 @@ La hoja técnica presenta una conversión típica de \(100\,\mu\mathrm s\) a 640
 \subsection{Pruebas de enlace y detección de errores}
 \begin{center}
 \small
-\begin{tabular}{p{.24\linewidth}p{.34\linewidth}p{.35\linewidth}}\hline
+\begin{tabular}{p{.24\linewidth}p{.33\linewidth}p{.35\linewidth}}\hline
 Prueba & Estímulo & Resultado esperado\\\hline
 Alimentación & Fuente de potencia apagada & VCC, VREF y niveles HV/LV presentes\\
 Canal IN1 & Potenciómetro en 0, 2,5 y 4,5 V & Códigos aproximadamente 0, 128 y 230\\
@@ -482,8 +482,8 @@ Al detener la ejecución, el PWM cae a cero y dejan de añadirse puntos al histo
 \subsection{Muestreo de pantalla y cuantización vertical}
 El panel toma el último código Hall disponible mientras el programa está ejecutándose. Un contador permite guardar un punto cada \(1\,000\,000\) ciclos de 50 MHz. De ello se obtiene
 \[
- T_{\rm gráfica}=20\,\mathrm{ms},\qquad
- W=96\,T_{\rm gráfica}=1{,}92\,\mathrm s.
+ T_{\mathrm{VGA}}=20\,\mathrm{ms},\qquad
+ W=96\,T_{\mathrm{VGA}}=1{,}92\,\mathrm s.
 \]
 Las muestras recorren un historial de 96 entradas. Al incorporar una nueva, la más antigua sale a la izquierda y la nueva ocupa la derecha. La proyección Hall usa los cuatro bits superiores para obtener una fila. El PWM guarda su valor en porcentaje y usa una fila por cada dos puntos porcentuales. El número superior evita perder resolución al consultar el valor instantáneo.
 

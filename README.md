@@ -23,3 +23,7 @@ Proyecto de **levitación magnética con Microsex en FPGA Cyclone V**. Universid
 El archivo `banco_j15_pwm.sof` corresponde al banco físico de lectura y PWM manual. La carpeta VHDL documenta la variante gráfica y su simulación. El modelo PID numérico se incluye como estudio reproducible.
 
 Para continuar el proyecto, agregá mediciones en `04-evidencias` y actualizá el informe y la ficha de estado cuando se cierre cada prueba.
+
+## Reproducir las capturas del panel
+
+Abrí ModelSim en la carpeta `05-fpga-microsex/vhdl` y ejecutá `do pruebas/hall.do`. El banco verifica las señales y genera tres cuadros en hexadecimal. Desde esa misma carpeta se pueden reconstruir las imágenes y repetir el modelo PID con `python ../../03-simulacion/graficas_panel.py ../../04-evidencias`. El parámetro del banco acelera el muestreo gráfico durante la simulación. La ventana de 1,92 s es la especificación del panel a 50 MHz.
