@@ -1,0 +1,125 @@
+Reading C:/altera/13.0sp1/modelsim_ase/tcl/vsim/pref.tcl
+
+# 10.1d
+
+# do pid_j15.do
+# Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity hall_ltc2308
+# -- Compiling architecture rtl of hall_ltc2308
+# -- Compiling package microsex_decode_pkg
+# -- Loading package microsex_decode_pkg
+# -- Compiling package microsex_pkg
+# -- Compiling package body microsex_pkg
+# -- Loading package microsex_pkg
+# -- Loading package microsex_pkg
+# -- Compiling entity microsex_core
+# -- Compiling architecture rtl of microsex_core
+# -- Compiling package text_pkg
+# -- Compiling package body text_pkg
+# -- Loading package text_pkg
+# -- Compiling package assembler_table_pkg
+# -- Compiling package body assembler_table_pkg
+# -- Loading package assembler_table_pkg
+# -- Loading package text_pkg
+# -- Compiling entity expression_eval
+# -- Compiling architecture rtl of expression_eval
+# -- Compiling entity line_parser
+# -- Compiling architecture rtl of line_parser
+# -- Loading package assembler_table_pkg
+# -- Compiling entity source_assembler
+# -- Compiling architecture rtl of source_assembler
+# -- Loading entity expression_eval
+# -- Loading entity line_parser
+# -- Compiling entity source_editor
+# -- Compiling architecture rtl of source_editor
+# -- Compiling entity key_fifo
+# -- Compiling architecture rtl of key_fifo
+# -- Compiling entity keyboard_ascii
+# -- Compiling architecture rtl of keyboard_ascii
+# -- Compiling package ui_assets_pkg
+# -- Compiling package body ui_assets_pkg
+# -- Loading package ui_assets_pkg
+# -- Compiling entity vga_timing
+# -- Compiling architecture rtl of vga_timing
+# -- Compiling package scope_pkg
+# -- Compiling package rig_diagram
+# -- Compiling package body rig_diagram
+# -- Loading package rig_diagram
+# -- Loading package scope_pkg
+# -- Loading package rig_diagram
+# -- Compiling entity scope_plot
+# -- Compiling architecture rtl of scope_plot
+# -- Loading package ui_assets_pkg
+# -- Compiling entity text_video
+# -- Compiling architecture rtl of text_video
+# -- Loading entity vga_timing
+# -- Loading package rig_diagram
+# -- Loading entity scope_plot
+# -- Loading package microsex_pkg
+# -- Compiling entity peripheral_bus
+# -- Compiling architecture rtl of peripheral_bus
+# -- Compiling entity microastra_console
+# -- Compiling architecture rtl of microastra_console
+# -- Loading entity key_fifo
+# -- Loading entity source_editor
+# -- Loading entity source_assembler
+# -- Loading entity microsex_core
+# -- Loading entity peripheral_bus
+# -- Loading package std_logic_textio
+# -- Compiling entity pid_j15_tb
+# -- Compiling architecture test of pid_j15_tb
+# -- Loading entity hall_ltc2308
+# -- Loading package text_pkg
+# -- Loading entity microastra_console
+# vsim -c -onfinish stop -gIS_PID=false -gPROGRAM_NAME=09_pd_captura_j15.asm work.pid_j15_tb
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading ieee.numeric_std(body)
+# Loading ieee.std_logic_textio(body)
+# Loading work.microsex_decode_pkg
+# Loading work.microsex_pkg(body)
+# Loading work.scope_pkg
+# Loading work.text_pkg(body)
+# Loading work.ui_assets_pkg(body)
+# Loading work.pid_j15_tb(test)
+# Loading work.hall_ltc2308(rtl)
+# Loading work.assembler_table_pkg(body)
+# Loading work.microastra_console(rtl)
+# Loading work.key_fifo(rtl)
+# Loading work.source_editor(rtl)
+# Loading work.source_assembler(rtl)
+# Loading work.expression_eval(rtl)
+# Loading work.line_parser(rtl)
+# Loading work.microsex_core(rtl)
+# Loading work.peripheral_bus(rtl)
+# ** Note: PASS 09_pd_captura_j15.asm: capture, derivative, clamp, anti-windup and cutoff
+#    Time: 499006320 ns  Iteration: 0  Instance: /pid_j15_tb
+# vsim -c -onfinish stop -gIS_PID=true -gPROGRAM_NAME=10_pid_captura_j15.asm work.pid_j15_tb
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading ieee.numeric_std(body)
+# Loading ieee.std_logic_textio(body)
+# Loading work.microsex_decode_pkg
+# Loading work.microsex_pkg(body)
+# Loading work.scope_pkg
+# Loading work.text_pkg(body)
+# Loading work.ui_assets_pkg(body)
+# Loading work.pid_j15_tb(test)
+# Loading work.hall_ltc2308(rtl)
+# Loading work.assembler_table_pkg(body)
+# Loading work.microastra_console(rtl)
+# Loading work.key_fifo(rtl)
+# Loading work.source_editor(rtl)
+# Loading work.source_assembler(rtl)
+# Loading work.expression_eval(rtl)
+# Loading work.line_parser(rtl)
+# Loading work.microsex_core(rtl)
+# Loading work.peripheral_bus(rtl)
+# ** Note: PASS 10_pid_captura_j15.asm: capture, derivative, clamp, anti-windup and cutoff
+#    Time: 575273080 ns  Iteration: 0  Instance: /pid_j15_tb

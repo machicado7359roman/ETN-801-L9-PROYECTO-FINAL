@@ -74,7 +74,7 @@ Implementar un sistema PID discreto en ensamblador Microsex sobre Cyclone V que 
 \begin{enumerate}
 \item Construir la maqueta con un electroimán, un sensor Hall y un soporte ajustable para fijar la geometría de medición.
 \item Verificar la adquisición, la adaptación eléctrica y la conmutación PWM de la etapa de potencia.
-\item Implementar el PID en punto fijo de 16 bits y medir el tiempo entre adquisición y actuación.
+\item Implementar reguladores P, PD y PID en ensamblador Microsex, con aritmética entera acotada, y verificar su respuesta a estímulos reproducibles.
 \item Evaluar la estabilidad y presentar la lectura, la referencia y el mando en VGA, con ajuste por teclado PS/2.
 \end{enumerate}
 
@@ -219,33 +219,31 @@ En la propuesta, dos puertas del mismo 74LS11 implementan las ramas S0 y S1. La 
 \begin{enumerate}
 \item Con el equipo apagado, verificar continuidad de GND y ausencia de unión entre \(+12\,\mathrm V\), \(+5\,\mathrm V\) y \(+3{,}3\,\mathrm V\). Confirmar patillaje y orientación del diodo.
 \item Con potencia apagada, energizar primero la lógica. Medir 5 V en el ADC, 3,3 V en LV y observar CLOCK y START/ALE. Comprobar que el flanco de START/ALE ocurra después de fijar A15.
-\item Mantener el imán y el Hall quietos. Verificar ambos canales con el bit de selección y comprobar el orden del byte con una entrada de referencia. Revisar que el firmware lea el puerto externo antes de evaluar la realimentación.
+\item Mantener el imán y el Hall quietos. Verificar IN0 con el Hall y comprobar el orden del byte con una entrada de referencia. IN1 puede usarse con un potenciómetro durante el diagnóstico. Revisar que el firmware lea el puerto externo antes de evaluar la realimentación.
 \item Energizar el driver con PWM en cero. Comprobar compuerta a 0 V y aplicar después la secuencia manual ya ensayada. Anotar la lectura Hall, la fuerza en balanza y la respuesta de la parada al presionar F6.
 \end{enumerate}
 
-\subsection{Secuencia de control y manejo de la interfaz}
-El ensayo manual ejecutó el siguiente ciclo Microsex. Es el programa de banco al 10\,\%. El parámetro se cambia con el programa detenido y se aplica al volver a ensamblar y ejecutar.
+\subsection{Mando manual y secuencia de control}
+El primer ensayo de fuerza usó un mando fijo en \texttt{F006}. La versión 2.6 permite ajustar el PWM con el teclado en incrementos de 0,1 o 1 punto porcentual, hasta 12\,\%. El ensamblador lee el ajuste en \texttt{F008} y lo escribe en \texttt{F007}, cuyo dato está expresado en décimas de porcentaje. También lee el Hall en \texttt{F004} para seguir en VGA el efecto de la bobina mientras el disco permanece inmóvil.
+
 \begin{lstlisting}
-HALL    .equ 0xF004
-PWM     .equ 0xF006
-NIVEL   .equ 10
 CICLO:
-        lda a,HALL
-        sta a,MUESTRA
-        lda a,#NIVEL
-        sta a,PWM
-        bri CICLO
+        lda a,AJUSTE     ; F008: ajuste del teclado.
+        sta a,MANDO      ; Copia el mando en RAM.
+        sta a,PWMFINO    ; F007: ciclo util en decimas.
+        lda a,HALL       ; F004: lectura del Hall.
+        sta a,MUESTRA    ; Conserva la ultima lectura.
+        bri CICLO        ; Repite mientras corre Microsex.
 \end{lstlisting}
-La secuencia de diseño para el modo automático es
-\[
- \boxed{\text{Adquirir}}\ \longrightarrow\
- \boxed{\text{Estimar altura}}\ \longrightarrow\
- \boxed{\text{PID discreto}}\ \longrightarrow\
- \boxed{\text{Aplicar PWM}} .
-\]
-Se deberá mantener un período fijo, guardar el estado del controlador entre muestras y comenzar con PWM en cero. Si se pierde una muestra o el sensor sale de su intervalo local de calibración, se requiere una salida de parada. El PS/2 permite ensamblar con F3, ejecutar con F5 y detener con F6. F11 guarda la referencia Hall de banco. El panel VGA actual presenta el dato y la referencia en cuentas. La variante de historial añade la traza de medida, referencia y mando. Su verificación mediante simulación HDL se muestra en el apéndice C.
+
+Para los ensayos sin carga, la versión 2.7 amplía el mando manual a 100,0\,\%. La FPGA conserva el valor entre 0 y 1000 décimas. Como el acumulador A de Microsex tiene ocho bits, el nuevo programa escribe un comando en \texttt{F009} para aplicar el ajuste de teclado completo. A 100\,\% la salida permanece alta. F6 detiene el programa y apaga el PWM. Para comprobar todo el intervalo se desconecta la etapa de potencia.
+
+El generador de la FPGA cuenta \(50\,000\) ciclos a 50 MHz por período. Un dato \(n\) en \texttt{F007} produce \(50n\) ciclos en alto, equivalentes a \(n\,\mu\mathrm{s}\). Un mando de 85 genera 85 microsegundos en alto por milisegundo. El valor nuevo entra al inicio del período siguiente y el generador exige que Microsex siga refrescando el mando.
+
+Para el control automático se sujeta el disco en la posición elegida, se ensambla con F3 y se inicia con F5. El código aplica 8,5\,\% durante 12 lecturas de asentamiento y valida la referencia con otras cuatro lecturas dentro de una banda de \(\pm4\) cuentas. Guarda la referencia en \texttt{0800}, la última lectura en \texttt{0801} y el mando en \texttt{0802}. F11 marca la referencia visual en VGA y la referencia del controlador procede de la captura al arrancar.
 
 \clearpage
+
 \section{Evaluación práctica del sistema}
 \subsection{PWM, conmutación y parada}
 \begin{figure}[H]\centering
@@ -284,9 +282,12 @@ Control cerrado & Mostrar respuesta a perturbaciones y gráfica simultánea de m
 \end{center}
 
 \section{Conclusiones y recomendaciones}
-El banco verificó adquisición Hall por J15, PWM desde Microsex y conmutación y parada del actuador. El PWM del 10\,\% igualó aproximadamente el peso del disco sujeto en el ensayo. La sensibilidad del Hall exige fijar la geometría para reproducir la referencia. El siguiente cierre técnico es verificar el ADC0808, calibrar la señal en condiciones repetibles y medir la respuesta del PID antes de demostrar levitación libre.
+Las pruebas de banco comprobaron la lectura del Hall por J15, el PWM de JP1-19, su conmutación y la parada con F6. El ensayo con balanza obtuvo 146 g al 10\,\% con el disco sujeto. El 8,5\,\% de los programas automáticos es otro punto de partida, elegido para el montaje posterior. Debe volverse a medir el sostén si cambia la separación o se mueve el sensor.
+
+La versión 2.6 incorpora el oscilograma con cuatro pulsos y ejecuta los programas P, PD y PID en Microsex. En ModelSim se verificaron captura, respuesta en ambos sentidos, derivada transitoria, acumulación integral, saturación y corte. La versión 2.7 amplía el mando manual y la 2.8 permite leer el ADC0808 externo, cuya adquisición se comprobó en simulación con un byte emulado en el bus. Queda por documentar una medición física de los dos dominios lógicos del ADC externo y una prueba de recuperación con el disco libre. Los informes de Quartus de las versiones nuevas conservan advertencias de temporización en VGA.
 
 \clearpage
+
 \section{Bibliografía}
 \begingroup
 \renewcommand{\section}[2]{}
@@ -455,75 +456,29 @@ Los conductores se agrupan por función. Los tramos verdes representan datos, lo
 
 \clearpage
 \section{Instrumentación VGA implementada en VHDL}
-\subsection{Pantalla de banco y pantalla de historial}
+
+\subsection{Calibración y mandos de banco}
 \begin{figure}[H]\centering
-\includegraphics[width=.83\linewidth]{imagenes/final_vga_monitor.png}
-\caption{Monitor original en el framebuffer simulado. El código de ensayo lee el Hall y escribe el mando de 5\,\%.}
+\includegraphics[width=.85\linewidth]{imagenes/vga_calibracion_hall.png}
+\caption{Pantalla de calibración en ModelSim. La maqueta dibujada relaciona la variación del Hall con la posición de referencia.}
 \end{figure}
-En el monitor principal permanecen el editor, los registros y la lectura numérica. La combinación \texttt{Shift+F12} alterna con la vista de historial. F12 por sí sola conserva el cambio de distribución del teclado. La imagen se obtuvo en ModelSim y se dibujó usando la ROM de fuente de 8 por 16 píxeles y la paleta del VHDL.
+\texttt{Shift+F12} abre el panel y la tecla Inicio alterna entre calibración y oscilograma. F11 guarda la referencia de pantalla. En calibración se pueden guardar hasta cuatro lecturas para distinguir el efecto de desplazar el imán del efecto de cambiar el PWM con el imán fijo.
 
 \clearpage
-\subsection{Gráfica del Hall, referencia y PWM}
+\subsection{Oscilograma de cuatro períodos}
 \begin{figure}[H]\centering
-\includegraphics[width=.84\linewidth]{imagenes/final_vga_grafico.png}
-\caption{Framebuffer simulado del historial. La perturbación de Hall fue inyectada por el banco de prueba. El mando de 5\,\% viene del programa en ejecución.}
+\includegraphics[width=.86\linewidth]{imagenes/vga_26_pwm_05.png}
+\caption{VGA simulada de MicroAstra 2.6 al 5\,\%. Cada pulso azul representa 50 microsegundos en alto.}
 \end{figure}
-La lectura numérica muestra el último código completo. Cada punto marcado con asterisco indica la altura gráfica de una muestra de Hall. Un guion muestra la referencia de F11 y un signo más indica coincidencia en la misma fila. La traza inferior muestra el ciclo de trabajo aplicado. Un cruce dentro de una fila gráfica agrupa códigos próximos porque la representación usa dieciséis niveles para presentar los 256 códigos posibles.
+La traza verde es la lectura Hall y la línea amarilla es la referencia. El historial tiene 96 muestras a intervalos de 20 ms, con 1,92 s visibles. La gráfica azul dibuja cuatro períodos de 1 ms a partir del mando efectivo del generador. Tiene escala nominal de 0 a 5 V y representa el alto lógico de 3,3 V. La tensión física del pin y la tensión de compuerta se comprueban con un osciloscopio.
 
 \clearpage
-\subsection{Evolución y apagado mediante F6}
+\subsection{Ajuste manual desde el oscilograma}
 \begin{figure}[H]\centering
-\includegraphics[width=.84\linewidth]{imagenes/final_vga_detenido.png}
-\caption{Framebuffer simulado tras F6. El historial queda visible y el valor de PWM actual pasa a cero.}
+\includegraphics[width=.86\linewidth]{imagenes/vga_26_pwm_12.png}
+\caption{VGA simulada al 12\,\%. Los cuatro pulsos se ensanchan a 120 microsegundos sin cambiar el período.}
 \end{figure}
-Al detener la ejecución, el PWM cae a cero y dejan de añadirse puntos al historial. Esta diferencia permite revisar el último estado visual y comprobar qué mando aplica el hardware en el instante actual. El modelo de prueba verificó ambas condiciones, observando tanto el pin lógico de PWM como el valor que se escribió en el framebuffer.
-
-\clearpage
-\subsection{Muestreo de pantalla y cuantización vertical}
-El panel toma el último código Hall disponible mientras el programa está ejecutándose. Un contador permite guardar un punto cada \(1\,000\,000\) ciclos de 50 MHz. De ello se obtiene
-\[
- T_{\mathrm{VGA}}=20\,\mathrm{ms},\qquad
- W=96\,T_{\mathrm{VGA}}=1{,}92\,\mathrm s.
-\]
-Las muestras recorren un historial de 96 entradas. Al incorporar una nueva, la más antigua sale a la izquierda y la nueva ocupa la derecha. La proyección Hall usa los cuatro bits superiores para obtener una fila. El PWM guarda su valor en porcentaje y usa una fila por cada dos puntos porcentuales. El número superior evita perder resolución al consultar el valor instantáneo.
-
-\begin{lstlisting}[language=VHDL]
-hall_history(PANEL_POINTS-1)<=samples(39 downto 36);
-pwm_history(PANEL_POINTS-1)<=actual_duty(4 downto 1);
-if panel_count<PANEL_POINTS then
-  panel_count<=panel_count+1;
-end if;
-\end{lstlisting}
-El intervalo de pantalla es independiente del tiempo de conversión y del período que se defina para el controlador. El visor registra observaciones para el operador. Un algoritmo de control periódico puede actualizarse más rápido que la visualización.
-
-\clearpage
-\subsection{Registro del PWM y atajo de teclado}
-El comando escrito por Microsex en \texttt{F006} se acota a 25\,\% en el banco. El registro de mando se copia al registro efectivo en el límite de un período de PWM. La pantalla muestra el valor efectivo mientras haya ejecución y mientras el programa refresque el mando dentro del tiempo límite. De este modo, los números en pantalla y la señal lógica comparten el estado de habilitación.
-\begin{lstlisting}[language=VHDL]
-actual_duty<=period_duty when running='1'
-  and refresh_timeout>0 else (others=>'0');
--- En la decodificacion del teclado
-when x"07" =>
-  if shift then n:=284; else n:=283; end if;
--- En la consola
-when 284 => panel_open<=not panel_open;
-\end{lstlisting}
-Se conserva F11 para capturar la referencia. Durante un montaje real, la referencia se debería guardar después de la calibración, con el imán inmóvil a su altura objetivo y el sistema en la condición de potencia correspondiente. En ModelSim se asignaron 180 cuentas con un estímulo digital reproducible, y el resultado esperado se comprobó en la imagen reconstruida.
-
-\clearpage
-\subsection{Verificación reproducible del panel}
-El banco HDL inicia el receptor SPI, importa el programa Microsex y comprueba la compilación. Luego verifica el período de 1 ms y el pulso de 50 microsegundos. Simula F11, habilita el panel y modifica el código Hall de entrada en diferentes intervalos. Las condiciones evaluadas incluyen la coincidencia entre el último valor y la fila gráfica y la parada con F6.
-\begin{center}
-\begin{tabular}{p{.42\linewidth}p{.5\linewidth}}\hline
-Comprobación & Resultado de ModelSim\\\hline
-Recepción del comando de canal SPI & Banco verifica los seis bits de configuración\\
-VGA, lectura más reciente & 184 cuentas al final del estímulo\\
-Referencia con F11 & 180 cuentas\\
-Trama de PWM & 5\,\%, período de 1 ms\\
-Registro al detener & PWM actual en 0\,\%, muestras anteriores conservadas\\\hline
-\end{tabular}
-\end{center}
-Los cuadros proceden del framebuffer simulado, codificado en palabras de color y carácter. Se usaron los mismos glifos y valores RGB definidos en el VHDL para construir los PNG. La comprobación no incluye monitor físico, márgenes de temporización del proyecto completo ni la estabilidad de la maqueta.
+Con el programa manual activo, las flechas izquierda y derecha cambian el ciclo en 0,1 punto porcentual y Re Pág o Av Pág lo cambian en un punto porcentual. F6 lleva el mando a cero. Los bancos de ModelSim comprobaron el ancho a varios valores, los extremos de la variante 2.7 y el corte con F6. Estas imágenes provienen del framebuffer simulado.
 
 \clearpage
 \section{Modelo de control y puesta en marcha}
@@ -562,21 +517,32 @@ Lectura Hall estimada & \(y=180-20x\), redondeada y limitada a ocho bits\\\hline
 Se integró la velocidad y luego la posición con paso fijo. El PWM queda acotado y el término integral se congela si agrava una saturación. La planta ilustrativa utiliza mando continuo dentro del intervalo permitido. El modelo alcanzó una desviación máxima de 0,229 mm. La banda de 0,05 mm se recuperó 0,75 s después de la perturbación. El PWM del modelo varió entre 9,75 y 20,20 por ciento. En hardware, el registro probado aplica pasos de un punto porcentual. Para trasladar las ganancias se debe estudiar ese escalón y el retardo entre adquisición y actuación.
 
 \clearpage
-\subsection{Escalado de punto fijo para Microsex}
-Para enviar \(d\) al registro PWM puede usarse un acumulador con signo en unidades de \(1/256\) de punto porcentual. Se representa el 10\,\% como \(2560\) y el máximo de 25\,\% como \(6400\). Ambos caben en una palabra con signo. El valor intermedio de \(K_p e\) puede superar el rango del acumulador si se dejan los productos con toda su magnitud. Por ello se conserva el ancho de producto, se desplaza y se verifica el límite antes de sumar. Se registra también el valor anterior de la medida para formar la diferencia derivativa.
+\subsection{Control P, PD y PID ejecutado en Microsex}
+La medida \(H[k]\) está en cuentas del ADC. En la orientación ensayada disminuye al acercar el disco a la bobina. Se define \(e[k]=H[k]-H_{\mathrm{ref}}\), de modo que un error negativo reduce el mando. Las contribuciones se calculan en décimas de punto porcentual. En los programas 09 y 10 se usa
+\[
+\begin{aligned}
+P_k &= 2e[k],\\
+D_k &= \operatorname{sat}_{[-8,8]}\bigl(H[k]-H[k-1]\bigr),\\
+J_k &= \operatorname{sat}_{[-80,80]}\bigl(J_{k-1}+e[k]\bigr),\\
+I_k &= \operatorname{sgn}(J_k)\left\lfloor |J_k|/8\right\rfloor,\\
+u_k &= \operatorname{sat}_{[61,101]}(85+P_k+D_k+I_k).
+\end{aligned}
+\]
+El PD omite \(I_k\). La resta derivativa se aplica por muestra con ganancia discreta y se inicializa con la lectura de referencia para evitar un salto de arranque. La integral se representa en un byte con sesgo de 128. Cuando el mando anterior ya estaba saturado, se conserva \(J_{k-1}\) si el error lo empujaría todavía más en ese sentido. La ley actúa por cada lectura completada. La cadencia del bus es de alrededor de 15 ms por lectura en esta versión, más el tiempo de instrucciones. El período del PWM de 1 ms y los 20 ms del historial VGA son independientes. Fuera de \(\lvert e[k]\rvert\le24\) el programa escribe cero y mantiene el corte hasta reiniciar.
 
-\begin{lstlisting}
-adquirir y verificar muestra
-calcular error con signo
-escalar P, I y D
-limitar integral y mando
-convertir mando a porcentaje entero
-escribir F006
-esperar siguiente instante de muestreo
-\end{lstlisting}
-Este algoritmo resume el diseño propuesto de control. El archivo de ensayo de banco incluido en el proyecto escribe un PWM constante y permite verificar adquisición, actuación y pantalla. La ejecución del PID completo en el microprocesador requiere ensamblar las operaciones de punto fijo, medir su tiempo y verificar las ganancias en el montaje.
+El primer controlador P captura la referencia y parte de 8,5\,\%. Las variantes 07 y 08 aplican 0,2 y 0,4 puntos porcentuales por cuenta de error, respectivamente, y limitan el mando a 6,1--10,1\,\%. Para una referencia de 148 y un Hall de 152, el 07 da 9,3\,\% y el 08 llega al tope de 10,1\,\%. Estos son valores de la ley de control comprobados en simulación.
+
+\begin{center}
+\begin{tabular}{p{.35\linewidth}p{.57\linewidth}}\hline
+Ensayo digital & Resultado comprobado en ModelSim\\\hline
+PD, Hall de 148 a 144 & 7,3\,\% durante el cambio y 7,7\,\% al mantenerse estable.\\
+PID, salida en el tope superior & Se detiene la acumulación que aumentaría el mando y se retoma al salir del tope.\\
+Lectura fuera del margen & PWM apagado y corte mantenido al regresar a la referencia.\\\hline
+\end{tabular}
+\end{center}
 
 \clearpage
+
 \subsection{Criterios de aceptación de la demostración}
 \begin{enumerate}
 \item Verificar el montaje con salida cero y confirmar lectura Hall estable con el imán inmovilizado. Repetir al menos el retorno a la altura objetivo y registrar la dispersión.
@@ -585,7 +551,56 @@ Este algoritmo resume el diseño propuesto de control. El archivo de ensayo de b
 \item Ensayar recorrido limitado con parada supervisada y bandeja debajo. Registrar el panel, el PWM y las condiciones de la fuente.
 \item Tras verificar el lazo, aplicar una perturbación pequeña y medir recuperación, saturación y error residual. Anotar el firmware y la geometría que se usaron.
 \end{enumerate}
-La feria puede mostrar la diferencia entre la adquisición y actuación ya verificadas, la prueba de panel en ModelSim y el estado del control físico. Las figuras del informe permiten exponer cada fase con los parámetros y resultados que le corresponden.
+El video de la entrega se encuentra en \href{https://www.youtube.com/watch?v=SDbvnxEHOBo}{YouTube}. Las figuras y tablas de este informe identifican cuáles observaciones corresponden a ensayos de banco y cuáles provienen de la simulación.
+
+
+\clearpage
+\subsection{Ruta de adquisición y selección de firmware}
+La interfaz de software conserva la misma dirección \texttt{F004} para ambas configuraciones. Con el SOF 2.6 o 2.7, el Hall llega por J15 al LTC2308 de la placa. El ADC transmite doce bits y el VHDL entrega los ocho superiores. Su reloj serial funciona a 1 MHz durante la transferencia y el inicio de conversión se repite cada 32 microsegundos. La lectura de Microsex conserva la temporización de su interfaz de periféricos.
+
+Con el SOF 2.8, \texttt{F004} inicia una lectura en la dirección externa \texttt{2000}. La FPGA genera CLOCK de 500 kHz y un pulso START/ALE de 100 microsegundos. El byte convertido se lee por JP1-1 a JP1-8 a través de adaptadores. El ASM \texttt{00\_lectura\_adc0808.asm} conserva el PWM en cero. En ModelSim se emuló el dato del ADC y se verificó que la VGA recibiera los cambios durante los ciclos de lectura con START/ALE, RD y P. Esta prueba cubre el protocolo digital y la ruta de datos.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=stealth,every node/.style={draw,rounded corners,align=center,font=\small}]
+\node (hall) at (0,0) {Hall};
+\node (j15) at (3,1.1) {J15\\LTC2308};
+\node (jp1) at (3,-1.1) {ADC0808\\adaptadores y JP1};
+\node (port) at (6.3,0) {Microsex\\F004};
+\node (pwm) at (9.3,0) {F007\\PWM y JP1-19};
+\draw[->] (hall) -- (j15);
+\draw[->] (hall) -- (jp1);
+\draw[->] (j15) -- (port);
+\draw[->] (jp1) -- (port);
+\draw[->] (port) -- (pwm);
+\end{tikzpicture}
+\caption{Ruta de adquisición según el SOF cargado. El programa conserva el mismo puerto de lectura.}
+\end{figure}
+
+\clearpage
+\subsection{Cómo interpretar una perturbación en la VGA}
+Antes de medir recuperación, se verifica el signo de la realimentación con el disco retenido. Las lecturas de banco fueron 141 cuentas al acercar el disco, 148 en la referencia y 152 al alejarlo. Son códigos del ADC y dependen de la orientación del Hall. La distancia en milímetros requiere su propia calibración.
+
+En un estímulo digital de 148 a 144 cuentas, el PD aplica inicialmente \(85-8-4=73\) décimas de porcentaje. La FPGA dibuja cuatro pulsos de 73 microsegundos en alto. Si la entrada se mantiene en 144, la derivada desaparece y el mando pasa a 77 décimas. Esta comparación distingue la contribución instantánea de D de la corrección que se mantiene por P. La traza azul dibuja el mando más reciente. Como la pantalla se actualiza con su propia cadencia, un transitorio corto puede quedar entre dos cuadros.
+
+Con el PID, el error persistente de \(-4\) también reduce el acumulador integral. Dos muestras consecutivas de ese error suman \(-8\) unidades y equivalen a una décima adicional de PWM, mientras el mando permanezca dentro de sus límites. Se puede verificar el comportamiento sosteniendo el disco en la nueva posición. La simulación comprueba la respuesta numérica, incluyendo el límite y la condición de corte.
+
+Para evaluar una recuperación física, registrar la separación, la alimentación, el ciclo de sostén, el intervalo de observación y el tiempo que tarda el Hall en regresar a una banda elegida alrededor de la referencia. Si la salida alcanza un tope, dejarlo indicado en el registro. La comparación entre P, PD y PID requiere ensayos en la misma geometría para atribuir cambios a la ley de control.
+
+\clearpage
+\subsection{Comprobación de los entregables}
+\begin{center}
+\begin{tabular}{p{.2\linewidth}p{.68\linewidth}}\hline
+Guía & Ubicación y alcance\\\hline
+10.1 Informe & PDF y fuente LaTeX. Incluye el modelo mecánico, la ley discreta y ecuaciones de la implementación.\\
+10.2 Fritzing & Archivo editable, esquema, vista de protoboard y mapa JP1. Distingue los dominios de 3,3 V, 5 V y potencia.\\
+10.3 Simulación & Archivos Proteus de potencia y ADC0808. ModelSim comprueba el procesamiento digital y el PWM con estímulos reproducibles.\\
+10.4 Capturas & Imágenes simuladas de VGA, fotografías físicas del PWM y la compuerta y reportes de Quartus. Queda pendiente una captura del entorno Quartus y una medición simultánea en los lados LV y HV.\\
+10.5 Video & \href{https://www.youtube.com/watch?v=SDbvnxEHOBo}{Enlace del pitch técnico} proporcionado por el equipo.\\\hline
+\end{tabular}
+\end{center}
+
+El repositorio separa los archivos programables por versión y conserva los bancos previos para poder reproducir sus resultados. La evidencia del ADC integrado y de la potencia corresponde a las pruebas de banco. El comportamiento digital de los programas automáticos está documentado mediante ModelSim. Para completar la evidencia eléctrica del ADC0808, la medición en ambos extremos del adaptador debe mostrar los niveles de lógica bajo condiciones equivalentes.
+
 
 \end{document}
 
