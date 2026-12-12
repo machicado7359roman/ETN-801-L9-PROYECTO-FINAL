@@ -1,4 +1,4 @@
-; Mando manual de 0.0 a 100.0 % para MicroAstra 2.7.
+; Mando manual de 0.0 a 100.0 % para MicroAstra 2.8.
 ; F6 apaga la salida. El ajuste vuelve a cero al detener.
         .org 0x0800
         .dseg

@@ -62,7 +62,7 @@
 \clearpage
 
 \section{Introducción}
-El proyecto aplica control digital a la suspensión vertical de un disco de neodimio. La DE10-Standard aloja el microprocesador Microsex en una FPGA Cyclone V. El programa en ensamblador adquiere una muestra del Hall, la presenta en VGA y escribe el mando de un periférico PWM. El teclado PS/2 opera el monitor y la etapa de potencia transforma el mando en corriente de bobina. El desarrollo sigue la guía de ETN 801 \cite{guia}. El banco se probó con el ADC integrado de la placa. La interfaz externa de 5 V con ADC0808 se desarrolla para la integración final.
+El proyecto aplica control digital a la suspensión vertical de un disco de neodimio. La DE10-Standard aloja el microprocesador Microsex en una FPGA Cyclone V. El programa en ensamblador adquiere una muestra del Hall, la presenta en VGA y escribe el mando de un periférico PWM. El teclado PS/2 opera el monitor y la etapa de potencia transforma el mando en corriente de bobina. El desarrollo sigue la guía de ETN 801 \cite{guia}. La versión final emplea el ADC0808 y la adaptación lógica de 5 V a 3,3 V, a partir de la interfaz de laboratorio. La adquisición y el mando pasan por JP1.
 
 \section{Problemática}
 Con mando fijo, al subir el disco se reduce el entrehierro y aumenta la atracción, lo que puede provocar que se pegue al núcleo. Al bajar ocurre lo inverso y puede caer. El controlador debe estimar el desplazamiento y corregir el mando. El Hall también responde al campo de la bobina, a la inclinación y al desplazamiento lateral, de modo que su soporte y calibración forman parte del problema.
@@ -132,7 +132,7 @@ Para el ADC0808 ideal con referencias \(V_-\) y \(V_+\), el ancho de un código 
  H=\operatorname{sat}_{[0,255]}\!\left(\left\lfloor
  \frac{V_{\rm IN}-V_-}{\Delta V}\right\rfloor\right).
 \]
-Con referencias de 0 V y 5 V, \(\Delta V\simeq19{,}53\) mV y 2,5 V corresponde idealmente al código 128. En el LTC2308 el VHDL captura 12 bits y entrega \(H=\lfloor D_{12}/16\rfloor\). En la ruta de banco, el divisor documentado transforma \(V_H\) en \(V_{\rm IN}=V_H R_{\rm GND}/(R_{\rm serie}+R_{\rm GND})\). Cambiar de ADC o de acondicionamiento obliga a volver a capturar el código de referencia, incluso con la misma separación física. \cite{ti,tera}
+Con referencias de 0 V y 5 V, \(\Delta V\simeq19{,}53\) mV y 2,5 V corresponde idealmente al código 128. El Hall entrega su voltaje a IN0 del ADC0808. Los traductores de nivel actúan sobre el byte convertido y las señales de control. La referencia debe capturarse nuevamente si cambia la separación, el acondicionamiento o el intervalo útil del sensor. \cite{ti,tera}
 
 El tiempo de conversión, el intervalo del controlador y la actualización de la pantalla son magnitudes distintas. Un filtro analógico puede limitar componentes que se plegarían al muestrear. Un promedio digital suaviza fluctuaciones, pero también retrasa la estimación de posición. Para una media de \(N\) muestras uniformes, el retardo del filtro es aproximadamente \((N-1)T_s/2\). El compromiso importa en este banco porque la planta abierta presenta una desviación creciente. Un reloj de conversión rápido por sí solo no reduce el retardo de las instrucciones ni de la interfaz de lectura.
 
@@ -233,10 +233,9 @@ JP1-19 alimenta la entrada de \(4{,}7\,\mathrm{k}\Omega\) del driver Q3--Q2, con
 \caption{Etapa de potencia con driver de dos NPN. La resistencia y la inductancia representan el devanado en simulación.}
 \end{figure}
 
-\subsection{Adquisición de banco por J15}
-El Hall se alimenta a 5 V. Su salida llega a J15-2 mediante un divisor de \(1\,\mathrm{k}\Omega\) en serie y \(3{,}3\,\mathrm{k}\Omega\) a tierra. Según la numeración oficial, la alimentación está en J15-1 y el GND en J15-10. La orientación física se confirma con la marca del conector y el multímetro. El programa lee \texttt{F004}, guarda el byte en RAM \texttt{0800} y escribe el mando en \texttt{F006}. F6 detiene la ejecución y baja el PWM.
+\subsection{Adquisición con ADC0808 y adaptación de nivel}
+El Hall SS49E se alimenta a 5 V y su salida analógica va a IN0, pin 26 del ADC0808. Este usa \(V_{\rm REF+}=5\,\mathrm{V}\) y \(V_{\rm REF-}=0\,\mathrm{V}\). La interfaz de laboratorio se conserva en los mandos digitales, el direccionamiento y el bus de ocho bits. Los GPIO de la Cyclone V reciben señales de 3,3 V a través de los adaptadores.
 
-\subsection{ADC0808 externo para la integración final}
 \begin{figure}[H]\centering
 \includegraphics[width=.87\linewidth]{imagenes/final_adc_revision.jpg}
 \caption{Esquema de adquisición de referencia. En el proyecto Proteus de Laboratorio 12, RV1 proporciona el estímulo analógico en IN1.}
@@ -256,7 +255,7 @@ Con \(P\) y RD activos en alto, el decodificador de la captura da
  S_0=P\,RD\,\overline{A15},\qquad S_1=P\,RD\,A15,\qquad
  OE=S_0+S_1=P\,RD.
 \]
-La selección efectiva la realiza A15. Si se comparte el bus histórico, se debe añadir a OE la condición \(A13\,\overline{A14}\), que limita la respuesta a los bloques \texttt{2000} y \texttt{A000}. Los SOF 2.6 y 2.7 encaminan \texttt{F004} al ADC interno por J15. El SOF 2.8 dirige esa lectura al bus JP1 con dirección \texttt{2000}. El mando automático conserva \texttt{F007} y JP1-19. Se fija A15 antes de START/ALE y se espera la conversión antes de capturar el byte.
+La selección efectiva la realiza A15. Si se comparte el bus histórico, se debe añadir a OE la condición \(A13\,\overline{A14}\), que limita la respuesta a los bloques \texttt{2000} y \texttt{A000}. El SOF 2.8 dirige la lectura de \texttt{F004} al bus JP1 con dirección \texttt{2000}. El mando automático conserva \texttt{F007} y JP1-19. Se fija A15 antes de START/ALE y se espera la conversión antes de capturar el byte.
 
 \begin{center}
 \begin{tabular}{p{.29\linewidth}l p{.39\linewidth}}\hline
@@ -315,7 +314,7 @@ En la propuesta, dos puertas del mismo 74LS11 implementan las ramas S0 y S1. La 
 \end{enumerate}
 
 \subsection{Mando manual y secuencia de control}
-El primer ensayo de fuerza usó un mando fijo en \texttt{F006}. La versión 2.6 permite ajustar el PWM con el teclado en incrementos de 0,1 o 1 punto porcentual, hasta 12\,\%. El ensamblador lee el ajuste en \texttt{F008} y lo escribe en \texttt{F007}, cuyo dato está expresado en décimas de porcentaje. También lee el Hall en \texttt{F004} para seguir en VGA el efecto de la bobina mientras el disco permanece inmóvil.
+El primer ensayo de fuerza usó un mando fijo en \texttt{F006}. El modo manual de banco permite ajustar el PWM con el teclado en incrementos de 0,1 o 1 punto porcentual, hasta 12\,\%. El ensamblador lee el ajuste en \texttt{F008} y lo escribe en \texttt{F007}, cuyo dato está expresado en décimas de porcentaje. También lee el Hall en \texttt{F004} para seguir en VGA el efecto de la bobina mientras el disco permanece inmóvil.
 
 \begin{lstlisting}
 CICLO:
@@ -327,7 +326,7 @@ CICLO:
         bri CICLO        ; Repite mientras corre Microsex.
 \end{lstlisting}
 
-Para los ensayos sin carga, la versión 2.7 amplía el mando manual a 100,0\,\%. La FPGA conserva el valor entre 0 y 1000 décimas. Como el acumulador A de Microsex tiene ocho bits, el nuevo programa escribe un comando en \texttt{F009} para aplicar el ajuste de teclado completo. A 100\,\% la salida permanece alta. F6 detiene el programa y apaga el PWM. Para comprobar todo el intervalo se desconecta la etapa de potencia.
+Para los ensayos sin carga, el modo manual de rango completo permite subir a 100,0\,\%. La FPGA conserva el valor entre 0 y 1000 décimas. Como el acumulador A de Microsex tiene ocho bits, el nuevo programa escribe un comando en \texttt{F009} para aplicar el ajuste de teclado completo. A 100\,\% la salida permanece alta. F6 detiene el programa y apaga el PWM. Para comprobar todo el intervalo se desconecta la etapa de potencia.
 
 El generador de la FPGA cuenta \(50\,000\) ciclos a 50 MHz por período. Un dato \(n\) en \texttt{F007} produce \(50n\) ciclos en alto, equivalentes a \(n\,\mu\mathrm{s}\). Un mando de 85 genera 85 microsegundos en alto por milisegundo. El valor nuevo entra al inicio del período siguiente y el generador exige que Microsex siga refrescando el mando.
 
@@ -431,25 +430,20 @@ Hall y referencia & Salida Hall a IN0, cursor de ensayo a IN1\\\hline
 Los conductores se agrupan por función. Los tramos verdes representan datos, los violetas órdenes digitales, los naranjas la actuación, los azules retorno y los rojos alimentación. Los colores son convenciones del archivo editable. Las cruces visuales de dos trazos corresponden a su proyección sobre el dibujo. Las uniones se determinan por sus terminales y por el CSV de redes, y se verifican con continuidad en la placa física.
 
 \clearpage
-\subsection{Ruta de adquisición y selección de firmware}
-La interfaz de software conserva la misma dirección \texttt{F004} para ambas configuraciones. Con el SOF 2.6 o 2.7, el Hall llega por J15 al LTC2308 de la placa. El ADC transmite doce bits y el VHDL entrega los ocho superiores. Su reloj serial funciona a 1 MHz durante la transferencia y el inicio de conversión se repite cada 32 microsegundos. La lectura de Microsex conserva la temporización de su interfaz de periféricos.
-
-Con el SOF 2.8, \texttt{F004} inicia una lectura en la dirección externa \texttt{2000}. La FPGA genera CLOCK de 500 kHz y un pulso START/ALE de 100 microsegundos. El byte convertido se lee por JP1-1 a JP1-8 a través de adaptadores. El ASM \texttt{00\_lectura\_adc0808.asm} conserva el PWM en cero. En ModelSim se emuló el dato del ADC y se verificó que la VGA recibiera los cambios durante los ciclos de lectura con START/ALE, RD y P. Esta prueba cubre el protocolo digital y la ruta de datos.
+\subsection{Ruta de adquisición en el firmware 2.8}
+\texttt{F004} inicia una lectura en la dirección externa \texttt{2000}. La FPGA genera CLOCK de 500 kHz y un pulso START/ALE de 100 microsegundos. El byte convertido se lee por JP1-1 a JP1-8 a través de adaptadores. El ASM \texttt{00\_lectura\_adc0808.asm} conserva el PWM en cero y permite comprobar la ruta de datos por separado. Los programas manual y automático usan la misma entrada. En ModelSim se emuló el dato del ADC para verificar START/ALE, RD, P y la entrega del byte por el bus.
 
 \begin{figure}[H]\centering
 \begin{tikzpicture}[>=stealth,every node/.style={draw,rounded corners,align=center,font=\small}]
 \node (hall) at (0,0) {Hall};
-\node (j15) at (3,1.1) {J15\\LTC2308};
-\node (jp1) at (3,-1.1) {ADC0808\\adaptadores y JP1};
-\node (port) at (6.3,0) {Microsex\\F004};
-\node (pwm) at (9.3,0) {F007\\PWM y JP1-19};
-\draw[->] (hall) -- (j15);
-\draw[->] (hall) -- (jp1);
-\draw[->] (j15) -- (port);
+\node (adc) at (2.8,0) {ADC0808\\IN0};
+\node (jp1) at (5.8,0) {Adaptadores\\JP1};
+\node (port) at (8.8,0) {Microsex\\F004};
+\draw[->] (hall) -- (adc);
+\draw[->] (adc) -- (jp1);
 \draw[->] (jp1) -- (port);
-\draw[->] (port) -- (pwm);
 \end{tikzpicture}
-\caption{Ruta de adquisición según el SOF cargado. El programa conserva el mismo puerto de lectura.}
+\caption{Ruta de adquisición del Hall. Microsex accede a los ocho bits por F004.}
 \end{figure}
 
 \clearpage
@@ -529,7 +523,7 @@ Lectura fuera del margen & PWM apagado y corte mantenido al regresar a la refere
 \subsection{Oscilograma de cuatro períodos}
 \begin{figure}[H]\centering
 \includegraphics[width=.86\linewidth]{imagenes/vga_26_pwm_05.png}
-\caption{VGA simulada de MicroAstra 2.6 al 5\,\%. Cada pulso azul representa 50 microsegundos en alto.}
+\caption{VGA simulada del oscilograma al 5\,\%. Cada pulso azul representa 50 microsegundos en alto.}
 \end{figure}
 La traza verde es la lectura Hall y la línea amarilla es la referencia. El historial tiene 96 muestras a intervalos de 20 ms, con 1,92 s visibles. La gráfica azul dibuja cuatro períodos de 1 ms a partir del mando efectivo del generador. Tiene escala nominal de 0 a 5 V y representa el alto lógico de 3,3 V. La tensión física del pin y la tensión de compuerta se comprueban con un osciloscopio.
 
@@ -539,7 +533,7 @@ La traza verde es la lectura Hall y la línea amarilla es la referencia. El hist
 \includegraphics[width=.86\linewidth]{imagenes/vga_26_pwm_12.png}
 \caption{VGA simulada al 12\,\%. Los cuatro pulsos se ensanchan a 120 microsegundos sin cambiar el período.}
 \end{figure}
-Con el programa manual activo, las flechas izquierda y derecha cambian el ciclo en 0,1 punto porcentual y Re Pág o Av Pág lo cambian en un punto porcentual. F6 lleva el mando a cero. Los bancos de ModelSim comprobaron el ancho a varios valores, los extremos de la variante 2.7 y el corte con F6. Estas imágenes provienen del framebuffer simulado.
+Con el programa manual activo, las flechas izquierda y derecha cambian el ciclo en 0,1 punto porcentual y Re Pág o Av Pág lo cambian en un punto porcentual. F6 lleva el mando a cero. Los bancos de ModelSim comprobaron el ancho a varios valores, los extremos del mando manual y el corte con F6. Estas imágenes provienen del framebuffer simulado.
 
 \clearpage
 \section{Evaluación práctica del sistema}
@@ -590,7 +584,7 @@ PWM de salida & JP1-19, mando de 5\,\%, 1 kHz & Osciloscopio\\
 Tensión de compuerta & IRFZ44N instalado, mando de 5\,\% & Osciloscopio\\
 Fuerza de atracción & Imán sujeto, prueba de balanza & Masa aparente\\
 Lectura Hall & Tres posiciones con mando fijo & MicroAstra en banco\\
-Pantalla de historial & Estímulo SPI aplicado por banco HDL & ModelSim\\
+Pantalla de historial & Códigos de estímulo del banco HDL & ModelSim\\
 Desempeño del PID & Planta local de parámetros supuestos & Modelo numérico\\\hline
 \end{tabular}
 \end{center}
@@ -681,7 +675,7 @@ El video de la entrega se encuentra en \href{https://www.youtube.com/watch?v=SDb
 \begin{center}
 \begin{tabular}{p{.31\linewidth}p{.59\linewidth}}\hline
 Objetivo técnico & Comprobación presentada\\\hline
-Adquirir la señal Hall & Lecturas de banco por J15 e identificación experimental del sentido de la señal alrededor de dos posiciones de referencia.\\
+Adquirir la señal Hall & Polaridad local del Hall observada en el banco y ruta de ocho bits del ADC0808 verificada con bus emulado.\\
 Regular el actuador & Pulso ordenado desde Microsex, medición con osciloscopio y parada con F6.\\
 Implementar control digital & Respuesta numérica de los ASM P, PD y PID con códigos Hall inyectados en ModelSim.\\
 Visualizar el lazo & Gráfica Hall, referencia y cuatro períodos del mando en el mismo panel, verificados en los cuadros simulados.\\
@@ -692,9 +686,9 @@ La comparación entre las estrategias se hizo manteniendo el signo de realimenta
 
 \clearpage
 \section{Conclusiones y recomendaciones}
-Las pruebas de banco comprobaron la lectura del Hall por J15, el PWM de JP1-19, su conmutación y la parada con F6. El ensayo con balanza obtuvo 146 g al 10\,\% con el disco sujeto. El 8,5\,\% de los programas automáticos es otro punto de partida, elegido para el montaje posterior. Debe volverse a medir el sostén si cambia la separación o se mueve el sensor.
+Las pruebas de banco caracterizaron el Hall, el PWM de JP1-19, la conmutación de la etapa de potencia y la parada con F6. El ensayo con balanza obtuvo 146 g al 10\,\% con el disco sujeto. El 8,5\,\% de los programas automáticos es otro punto de partida, elegido para el montaje posterior. Debe volverse a medir el sostén si cambia la separación o se mueve el sensor.
 
-La versión 2.6 incorpora el oscilograma con cuatro pulsos y ejecuta los programas P, PD y PID en Microsex. En ModelSim se verificaron captura, respuesta en ambos sentidos, derivada transitoria, acumulación integral, saturación y corte. La versión 2.7 amplía el mando manual y la 2.8 permite leer el ADC0808 externo, cuya adquisición se comprobó en simulación con un byte emulado en el bus. La siguiente caracterización compara los niveles de los dos lados del adaptador y registra la recuperación con la geometría y el intervalo de muestreo documentados. Los informes de Quartus permiten orientar la optimización de la temporización de VGA.
+La versión de entrega 2.8 integra el ADC0808, el oscilograma con cuatro pulsos y los programas P, PD y PID para Microsex. En ModelSim se verificaron captura, respuesta en ambos sentidos, derivada transitoria, acumulación integral, saturación y corte. El mando manual permite caracterizar el PWM, y el ASM de diagnóstico permite observar la adquisición con el PWM apagado. La siguiente caracterización compara los niveles de los dos lados del adaptador y registra la recuperación con la geometría y el intervalo de muestreo documentados. Los informes de Quartus permiten orientar la optimización de la temporización de VGA.
 
 \clearpage
 
@@ -717,7 +711,7 @@ La versión 2.6 incorpora el oscilograma con cuatro pulsos y ejecuta los program
 \clearpage
 \appendix
 \section{Archivos y reproducción de las pruebas}
-Para reproducir el ensayo digital de la versión 2.6, abrir la carpeta de fuentes en ModelSim y ejecutar \texttt{do pruebas/pid\_j15.do}. El banco ensambla y ejecuta los ASM 09 y 10 e inyecta códigos ADC para comprobar el mando y el corte. Para reproducir el circuito de potencia, abrir en Proteus el proyecto de dos NPN e IRFZ44N y seleccionar la segunda hoja. El banco de Laboratorio 12 contiene el ADC0808 y el estímulo ajustable de entrada. La carpeta de Fritzing incluye el esquema del Hall único y el mapa de JP1.
+Para reproducir el ensayo digital de la versión 2.8, abrir la carpeta de fuentes en ModelSim y ejecutar \texttt{do pruebas/control\_adc0808.do}. El banco ensambla y ejecuta los ASM 09 y 10 e inyecta códigos ADC para comprobar el mando y el corte. Para reproducir el circuito de potencia, abrir en Proteus el proyecto de dos NPN e IRFZ44N y seleccionar la segunda hoja. El banco de Laboratorio 12 contiene el ADC0808 y el estímulo ajustable de entrada. La carpeta de Fritzing incluye el esquema del Hall único y el mapa de JP1.
 \subsection{Comprobación de los entregables}
 \begin{center}
 \begin{tabular}{p{.2\linewidth}p{.68\linewidth}}\hline
@@ -730,7 +724,7 @@ Guía & Ubicación y alcance\\\hline
 \end{tabular}
 \end{center}
 
-El repositorio separa los archivos programables por versión y conserva los bancos previos para poder reproducir sus resultados. La evidencia del ADC integrado y de la potencia corresponde a las pruebas de banco. El comportamiento digital de los programas automáticos está documentado mediante ModelSim. Para completar la evidencia eléctrica del ADC0808, la medición en ambos extremos del adaptador debe mostrar los niveles de lógica bajo condiciones equivalentes.
+El repositorio separa los archivos programables por versión y conserva los bancos previos para poder reproducir sus resultados. Las mediciones del Hall y la potencia corresponden a los ensayos de caracterización. El comportamiento digital de los programas automáticos está documentado mediante ModelSim. Para completar la evidencia eléctrica del ADC0808, la medición en ambos extremos del adaptador debe mostrar los niveles de lógica bajo condiciones equivalentes.
 
 
 \end{document}

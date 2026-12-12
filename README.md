@@ -20,22 +20,22 @@ El montaje, la electrónica y las pruebas de levitación forman parte del trabaj
 | **10.5 · Pitch técnico** | [Video publicado](https://www.youtube.com/watch?v=SDbvnxEHOBo) |
 | **Código y firmware** | [Versiones Quartus y programas Microsex](05-fpga-microsex) |
 
-## Versiones para banco
+## Versión de entrega · ADC0808 externo por JP1
 
-| Versión | Adquisición y modo de uso |
+El Hall va a **IN0 (pin 26)** del ADC0808. Los adaptadores enlazan el dominio de 5 V de la interfaz de laboratorio y los GPIO de 3,3 V. Microsex lee el Hall por `F004` y escribe el mando automático por `F007`.
+
+| Archivo de la versión 2.8 | Uso |
 |---|---|
-| [**2.6 · J15 y cuatro pulsos**](05-fpga-microsex/2.6) | ADC integrado. Mando manual de 0 a 12 % y control automático con captura de referencia. Incluye P, PD y PID comentados. |
-| [**2.7 · Mando manual completo**](05-fpga-microsex/2.7) | ADC integrado. Mando por teclado de 0 a 100 % para comprobar JP1-19 con la etapa de potencia desconectada. |
-| [**2.8 · ADC0808 externo**](05-fpga-microsex/2.8) | Hall único en IN0, pin 26. Los ocho bits llegan por JP1. El ASM de diagnóstico deja el PWM apagado. |
+| [SOF 2.8](05-fpga-microsex/2.8/MicroAstra%202.8%20-%20ADC0808%20Hall%20unico.sof) | Programa la Cyclone V para el ADC0808 por JP1. |
+| [Lectura del Hall](05-fpga-microsex/2.8/vhdl/00_lectura_adc0808.asm) | Verifica la lectura en VGA con PWM en cero. |
+| [PWM manual de banco](05-fpga-microsex/2.8/vhdl/05_pwm_teclado_banco.asm) | Ajusta de 0 a 12 % por teclado. |
+| [PWM manual de rango completo](05-fpga-microsex/2.8/vhdl/04_pwm_teclado.asm) | Ajusta de 0 a 100 % para comprobar JP1-19 con la etapa de potencia desconectada. |
+| [P](05-fpga-microsex/2.8/vhdl/07_p_captura_adc0808.asm), [PD](05-fpga-microsex/2.8/vhdl/09_pd_captura_adc0808.asm) y [PID](05-fpga-microsex/2.8/vhdl/10_pid_captura_adc0808.asm) | Control automático con captura de referencia al pulsar F5. |
 
-Para el manual, cargá el SOF y el `04_pwm_teclado.asm` de la misma versión, pulsá F3 y F5 y ajustá desde el oscilograma. Re Pág y Av Pág cambian 1 punto porcentual. Las flechas cambian 0,1. F6 corta la salida.
-
-Para el control automático, usá el [SOF 2.6 con J15](05-fpga-microsex/2.6) y la variante [P](05-fpga-microsex/2.6/vhdl/07_p_captura_mas_correccion.asm), [PD](05-fpga-microsex/2.6/vhdl/09_pd_captura_j15.asm) o [PID](05-fpga-microsex/2.6/vhdl/10_pid_captura_j15.asm). Sujetá el imán en la altura objetivo al pulsar F5 y verificá el sentido de corrección en VGA antes de liberarlo.
+Para el mando manual, cargá el SOF y el ASM elegido, pulsá F3 y F5, y ajustá desde el oscilograma. Re Pág y Av Pág cambian 1 punto porcentual. Las flechas cambian 0,1. F6 corta la salida. Para el automático, sujetá el imán en la altura objetivo al pulsar F5 y comprobá el sentido de la corrección.
 
 ## Alcance de la evidencia
 
-- **Banco físico.** Lectura Hall por J15, PWM en JP1-19, comprobación de compuerta, parada con F6 y ensayo de sostén con el disco sujeto.
-- **Simulación.** Oscilograma de cuatro pulsos, mando hasta 100 %, programas P, PD y PID en Microsex y lectura del ADC0808 con el bus emulado. Desde `05-fpga-microsex/2.6/vhdl`, `do pruebas/pid_j15.do` verifica el PD y el PID.
-- **Comprobaciones pendientes en los archivos.** Captura física simultánea de los dos lados de los adaptadores, recuperación medida con el disco libre y validación física del ADC0808. Los reportes de Quartus documentan las advertencias de temporización de VGA.
-
-Las versiones anteriores están conservadas en `05-fpga-microsex/asm`, `05-fpga-microsex/vhdl` y `banco_j15_pwm.sof`.
+- **Banco físico.** Caracterización del Hall, PWM en JP1-19, comprobación de compuerta, parada con F6 y ensayo de sostén con el disco sujeto.
+- **Simulación.** Adquisición con bus ADC0808 emulado, respuesta de P, PD y PID, oscilograma de cuatro pulsos y mando manual de rango completo. Desde `05-fpga-microsex/2.8/vhdl`, ejecutá `do pruebas/control_adc0808.do` para reproducir las pruebas de control.
+- **Montaje de entrega.** El [mapa de cableado](02-fritzing/Mapa%20de%20cableado.md) indica los dominios de tensión y los pines. Las versiones [2.6](05-fpga-microsex/2.6) y [2.7](05-fpga-microsex/2.7) y el archivo `banco_j15_pwm.sof` se conservan como respaldo de ensayo.
