@@ -2,17 +2,23 @@
 
 Prototipo de levitación magnética con Microsex en una FPGA Cyclone V DE10-Standard. Universidad Mayor de San Andrés, Facultad de Ingeniería, Ingeniería Electrónica.
 
+**Integrantes del equipo**
+
+- Roman Abner Machicado Arequipa
+- Joel Angel Vargas Paz
+
+El montaje, la electrónica y las pruebas de levitación forman parte del trabajo grupal de ETN 801. Ambos integrantes figuran en la portada del informe.
+
 [**Ver la demostración técnica en YouTube**](https://www.youtube.com/watch?v=SDbvnxEHOBo)
 
 | Entregable | Material |
 |---|---|
 | **10.1 · Informe académico** | [PDF](01-informe/informe_final_levitacion.pdf) y [fuente LaTeX](01-informe/informe_final_levitacion.tex) |
 | **10.2 · Fritzing** | [Proyecto editable, protoboard, esquema y mapa JP1](02-fritzing) |
-| **10.3 · Simulación** | [Bancos Proteus de potencia y ADC0808, modelo numérico](03-simulacion) |
+| **10.3 · Simulación** | [Proyectos editables de potencia y ADC0808, con instrucciones para abrirlos](03-simulacion) |
 | **10.4 · Evidencia técnica** | [Capturas VGA, osciloscopio y reportes de Quartus y ModelSim](04-evidencias) |
-| **10.5 · Pitch técnico** | [Video publicado](https://www.youtube.com/watch?v=SDbvnxEHOBo) y [guion](07-video-tecnico) |
+| **10.5 · Pitch técnico** | [Video publicado](https://www.youtube.com/watch?v=SDbvnxEHOBo) |
 | **Código y firmware** | [Versiones Quartus y programas Microsex](05-fpga-microsex) |
-| **Presentación de feria** | [Diapositivas PDF](06-presentacion/presentacion_feria.pdf) |
 
 ## Versiones para banco
 

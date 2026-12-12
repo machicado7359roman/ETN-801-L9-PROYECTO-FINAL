@@ -148,7 +148,7 @@ El Hall se alimenta a 5 V. Su salida llega a J15-2 mediante un divisor de \(1\,\
 \subsection{ADC0808 externo para la integración final}
 \begin{figure}[H]\centering
 \includegraphics[width=.87\linewidth]{imagenes/final_adc_revision.jpg}
-\caption{Circuito de adquisición enviado para revisión. Los potenciómetros de Proteus representan entradas analógicas de prueba.}
+\caption{Esquema de adquisición de referencia. En el proyecto Proteus de Laboratorio 12, RV1 proporciona el estímulo analógico en IN1.}
 \end{figure}
 La integración contempla un único Hall en IN0 (26) y el segundo canal IN1 (27) como entrada de prueba con potenciómetro. A15 llega a ADD A (25) y elige el canal. ADD B (24) y ADD C (23), así como IN2--IN7, van a GND. CLOCK (10) es independiente del pulso común START/ALE (6 y 22). EOC (7) queda como punto de verificación. En el montaje, VCC (11) y VREF+ (12) van a 5 V. GND (13) y VREF$-$ (16) van a tierra, con desacoplo cercano a la alimentación.
 
@@ -165,7 +165,7 @@ Con \(P\) y RD activos en alto, el decodificador de la captura da
  S_0=P\,RD\,\overline{A15},\qquad S_1=P\,RD\,A15,\qquad
  OE=S_0+S_1=P\,RD.
 \]
-La selección efectiva la realiza A15. Si se comparte el bus histórico, se debe añadir a OE la condición \(A13\,\overline{A14}\), que limita la respuesta a los bloques \texttt{2000} y \texttt{A000}. El banco que leyó el Hall por J15 encamina \texttt{F004} al ADC interno. Al pasar al externo se debe verificar que \texttt{F004/F005} lean el byte del bus en \texttt{2000/A000}, manteniendo \texttt{F006} para PWM. Se fija A15 antes de START/ALE y se espera la conversión antes de capturar el byte.
+La selección efectiva la realiza A15. Si se comparte el bus histórico, se debe añadir a OE la condición \(A13\,\overline{A14}\), que limita la respuesta a los bloques \texttt{2000} y \texttt{A000}. Los SOF 2.6 y 2.7 encaminan \texttt{F004} al ADC interno por J15. El SOF 2.8 dirige esa lectura al bus JP1 con dirección \texttt{2000}. El mando automático conserva \texttt{F007} y JP1-19. Se fija A15 antes de START/ALE y se espera la conversión antes de capturar el byte.
 
 \begin{center}
 \begin{tabular}{p{.29\linewidth}l p{.39\linewidth}}\hline
@@ -593,7 +593,7 @@ Para evaluar una recuperación física, registrar la separación, la alimentaci�
 Guía & Ubicación y alcance\\\hline
 10.1 Informe & PDF y fuente LaTeX. Incluye el modelo mecánico, la ley discreta y ecuaciones de la implementación.\\
 10.2 Fritzing & Archivo editable, esquema, vista de protoboard y mapa JP1. Distingue los dominios de 3,3 V, 5 V y potencia.\\
-10.3 Simulación & Archivos Proteus de potencia y ADC0808. ModelSim comprueba el procesamiento digital y el PWM con estímulos reproducibles.\\
+10.3 Simulación & Proteus editable. La potencia está en la segunda hoja del banco IRFZ44N. El banco ADC usa un potenciómetro en IN1. El Hall en IN0 se documenta en Fritzing y el bus GPIO se prueba en ModelSim.\\
 10.4 Capturas & Imágenes simuladas de VGA, fotografías físicas del PWM y la compuerta y reportes de Quartus. Queda pendiente una captura del entorno Quartus y una medición simultánea en los lados LV y HV.\\
 10.5 Video & \href{https://www.youtube.com/watch?v=SDbvnxEHOBo}{Enlace del pitch técnico} proporcionado por el equipo.\\\hline
 \end{tabular}
