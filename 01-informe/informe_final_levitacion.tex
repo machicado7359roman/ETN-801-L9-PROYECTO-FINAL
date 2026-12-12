@@ -223,15 +223,8 @@ Cerca de un equilibrio a altura \(h_0\) y mando \(d_0\), la expansión de primer
 \subsection{Maqueta y etapa de potencia}
 La maqueta tiene el electroimán encima del disco, un Hall lateral en soporte propio y una bandeja de captura. Durante las pruebas se retiene el disco de aproximadamente \(20\,\mathrm{mm}\) de diámetro con un soporte aislante. Las dimensiones definitivas se registrarán al cerrar la calibración.
 \begin{figure}[H]\centering
-\begin{minipage}[t]{.51\linewidth}\centering\vspace{0pt}
-\includegraphics[width=\linewidth]{imagenes/final_maqueta_foto.png}\\[2mm]
-\small (a) Bobina, disco y sensor Hall en el montaje de laboratorio.
-\end{minipage}\hfill
-\begin{minipage}[t]{.45\linewidth}\centering\vspace{0pt}
-\includegraphics[width=\linewidth]{imagenes/final_hall_fijo.png}\\[2mm]
-\small (b) Disposición para la prueba de repetibilidad.
-\end{minipage}
-\caption{Maqueta física y referencia de montaje para fijar la posición del disco durante la calibración.}
+\includegraphics[width=.60\linewidth,height=.30\textheight,keepaspectratio]{imagenes/final_hall_fijo.png}
+\caption{Disposición del soporte para fijar la posición del disco durante la prueba de repetibilidad.}
 \end{figure}
 
 JP1-19 alimenta la entrada de \(4{,}7\,\mathrm{k}\Omega\) del driver Q3--Q2, con dos 2N2222A. Q3 y Q2 invierten sucesivamente el PWM. Cuando Q2 se apaga, \(1\,\mathrm{k}\Omega\) eleva su colector hacia 12 V. La compuerta del IRFZ44N se conecta mediante \(22\,\Omega\). El drenador se une al extremo inferior de la bobina y al ánodo del diodo. Su cátodo va a 12 V. La fuente del IRFZ44N, el retorno del driver y JP1-12 comparten GND. Los 12 V provienen de una fuente externa.
